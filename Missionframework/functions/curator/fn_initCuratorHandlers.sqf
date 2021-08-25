@@ -66,9 +66,10 @@ if (isServer) then {
 			_zeus setCuratorCoef ["Place", -1e8];
 			_zeus setCuratorCoef ["Edit", -1e8];
 			_zeus setCuratorCoef ["Destroy", -1e8];
+			removeAllCuratorAddons _zeus;
 		} else {
 			_zeus setCuratorCoef ["Place", 0];
-			removeAllCuratorAddons _zeus;
+			// removeAllCuratorAddons _zeus;
 		};
 		_zeus setVariable ["Addons", 3, true];
 		_zeus setVariable ["BIS_fnc_initModules_disableAutoActivation", false];

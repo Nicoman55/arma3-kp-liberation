@@ -424,7 +424,13 @@ blacklisted_from_arsenal = [
     "uns_MK18_low_US_Bag",
     "uns_STABO_US_Bag",
     "uns_Tripod_Bag",
-    "Uns_US_searchlight_Bag"
+    "Uns_US_searchlight_Bag",
+	"B_KA_Metal_Storm_AI_NATO",
+	"B_KA_Metal_Storm_AI_AAF",
+	"B_KA_Metal_Storm_AI_CSAT",
+	"B_KA_Metal_Storm_NATO",
+	"B_KA_Metal_Storm_AAF",
+	"B_KA_Metal_Storm_CSAT"
 ];
 
 // Items which should be added as allowed Items, when they get blacklisted, even if they are not in the blacklisted_from_arsenal array

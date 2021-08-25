@@ -79,7 +79,8 @@ infantry_units = [
     ["B_soldier_PG_F",20,0,0],                                          // Para Trooper
     ["B_helicrew_F",10,0,0],                                            // Helicopter Crew
     ["B_Helipilot_F",10,0,0],                                           // Helicopter Pilot
-    ["B_Pilot_F",10,0,0]                                                // Pilot
+    ["B_Pilot_F",10,0,0],                                               // Pilot
+	["B_soldier_UAV_F",85,5,25]											// UAV Operator (AR2)
 ];
 
 light_vehicles = [
@@ -217,6 +218,7 @@ static_vehicles = [
     ["B_HMG_01_F",25,40,0],                                             // Mk30A HMG .50
     ["B_HMG_01_high_F",25,40,0],                                        // Mk30 HMG .50 (Raised)
     ["B_HMG_01_A_F",35,40,0],                                           // Mk30 HMG .50 (Autonomous)
+	["B_KA_Metal_Storm_AI_NATO",50,80,0],                              	// KA Metal Storm (Autonomous)
     ["B_GMG_01_F",35,60,0],                                             // Mk32A GMG 20mm
     ["B_GMG_01_high_F",35,60,0],                                        // Mk32 GMG 20mm (Raised)
     ["B_GMG_01_A_F",45,60,0],                                           // Mk32 GMG 20mm (Autonomous)
