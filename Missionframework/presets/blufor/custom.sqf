@@ -79,8 +79,8 @@ infantry_units = [
     ["B_soldier_PG_F",20,0,0],                                          // Para Trooper
     ["B_helicrew_F",10,0,0],                                            // Helicopter Crew
     ["B_Helipilot_F",10,0,0],                                           // Helicopter Pilot
-    ["B_Pilot_F",10,0,0],                                               // Pilot
-	["B_soldier_UAV_F",85,5,25]											// UAV Operator (AR2)
+    ["B_Pilot_F",10,0,0]												// Pilot
+	// ["B_soldier_UAV_F",85,5,25]											// UAV Operator (AR2) (2 problems: a - each time server is restarted, he has ar2 drone. b - AI has no 'hack UAV' action)
 ];
 
 light_vehicles = [
