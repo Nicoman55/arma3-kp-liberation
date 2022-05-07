@@ -6,8 +6,8 @@ waitUntil {save_is_loaded};
 if (GRLIB_difficulty_modifier == 0) exitWith {};											// no AA turrets on easiest difficulty level
 if (isNil "opfor_AA_Turrets") exitWith {};													// leave, if there are no AA turrets defined in currently played preset
 private _AA_Killed_Turrets = 0;																// counter of killed AA turrets
-if (isNil "KPLIB_AA_used_positions") then {KPLIB_AA_used_positions = []};								// define array containing all currently used positions
-if (isNil "KPLIB_AA_opfor_turrets") then {KPLIB_AA_opfor_turrets = []};						// define array containing all turrets corresponding to a used position
+if (isNil "KPLIB_AA_used_positions") then {KPLIB_AA_used_positions = []};					// define array containing all currently used positions
+if (isNil "KPLIB_AA_opfor_turrets") then {KPLIB_AA_opfor_turrets = []};					// define array containing all turrets corresponding to a used position
 if (isNil "KPLIB_AA_opfor_turret_types") then {KPLIB_AA_opfor_turret_types = []};			// define array containing all spawned turret types
 
 // In case anything goes wrong within the save, and some inconsistent data occurs, reset all arrays and make a fresh start
@@ -19,8 +19,9 @@ if (count KPLIB_AA_used_positions != count KPLIB_AA_opfor_turret_types || count 
 
 // diag_log formatText ["%1%2", time, "s  (KPLIB_AA_opfor_turrets) started!"]; 
 
+private ["_sleeptime", "_turret", "_maxAAnumber", "_spawn_marker", "_rndTurret", "_i", "_vehicle", "_group", "_groupVehicles"];
 while {GRLIB_endgame == 0} do {
-    private _sleeptime =  (1800 + (random 1800)) / (([] call KPLIB_fnc_getOpforFactor) * GRLIB_csat_aggressivity);
+    _sleeptime =  (1800 + (random 1800)) / (([] call KPLIB_fnc_getOpforFactor) * GRLIB_csat_aggressivity);
 
     if (combat_readiness >= 80) then {_sleeptime = _sleeptime * 0.75};
     if (combat_readiness >= 90) then {_sleeptime = _sleeptime * 0.75};
@@ -33,7 +34,7 @@ while {GRLIB_endgame == 0} do {
 	// diag_log formatText ["%1%2%3%4%5", time, "s  (KPLIB_AA_opfor_turrets) after sleep, KPLIB_AA_opfor_turrets: ", KPLIB_AA_opfor_turrets, ", KPLIB_AA_used_positions: ", KPLIB_AA_used_positions]; 
 	
 	// Check and clear turret array for any destroyed or unmanned units
-	private _turret = objNull;
+	_turret = objNull;
 	{		
 		if (typeName _x  == "ARRAY") then {			
 			_turret = _x select 0;															// in case turret is an array, choose first element of array as turret
@@ -68,7 +69,7 @@ while {GRLIB_endgame == 0} do {
 	};
 	
 	// Calculate maximum amount of AA turrets
-	private _maxAAnumber = round (GRLIB_difficulty_modifier * 2);
+	_maxAAnumber = round (GRLIB_difficulty_modifier * 2);
 	if (_maxAAnumber > 12) then {_maxAAnumber = 12};
 	if (combat_readiness > 0 && _maxAAnumber > 0) then {
 		_maxAAnumber = _maxAAnumber * round (combat_readiness / 30);		
@@ -80,13 +81,13 @@ while {GRLIB_endgame == 0} do {
 	
 	// If maximum amount of AA turrets has not been reached yet, add one to the map
 	if (count KPLIB_AA_opfor_turrets < _maxAAnumber) then {
-		private _spawn_marker = [] call KPLIB_fnc_getOpforAASpawnPoint;						// get a sector for spawning an AA turret
+		_spawn_marker = [] call KPLIB_fnc_getOpforAASpawnPoint;						// get a sector for spawning an AA turret
 		if (_spawn_marker == "") exitWith {diag_log formatText ["%1%2", time, "s  (KPLIB_AA_opfor_turrets) _spawn_marker: Could not find AA position"];};		
-		private _rndTurret = selectRandom opfor_AA_Turrets;									// choose an opfor turret to be spawned
+		_rndTurret = selectRandom opfor_AA_Turrets;									// choose an opfor turret to be spawned
 		
 		// The lower the difficulty level is, the less it is likely to have 'heavy' AA defenses
 		if (GRLIB_difficulty_modifier < 4 && typeName _rndTurret == "ARRAY") then {
-			private _i = 4 - GRLIB_difficulty_modifier;
+			_i = 2 - GRLIB_difficulty_modifier;
 			while {typeName _rndTurret == "ARRAY" && _i > 0} do { 
 				_rndTurret = selectRandom opfor_AA_Turrets;
 				_i = _i - 1; 
@@ -94,7 +95,6 @@ while {GRLIB_endgame == 0} do {
 		};
 		
 		// diag_log formatText ["%1%2%3%4%5%6%7%8%9", time, "s  (KPLIB_AA_opfor_turrets) turrets count: ", count KPLIB_AA_opfor_turrets, ", _spawn_marker: ", _spawn_marker, ", markerpos _spawn_marker: ", markerpos _spawn_marker, ", _rndTurret: ", _rndTurret]; 
-		private ["_vehicle", "_group", "_groupVehicles"];
 		KPLIB_AA_used_positions pushBack _spawn_marker;	
 		KPLIB_AA_opfor_turret_types pushBack _rndTurret;	
 		if (typeName _rndTurret == "ARRAY") exitWith {
@@ -104,6 +104,7 @@ while {GRLIB_endgame == 0} do {
 				_vehicle = [markerpos _spawn_marker, _x] call KPLIB_fnc_spawnVehicle;
 				_groupVehicles pushBack _vehicle;
 				[_vehicle] joinSilent _group;
+				_vehicle setVehicleRadar 1;												// those freaking SAMs are not firing! Let's try to force radar on and see whats happening...
 			} forEach _rndTurret;
 			KPLIB_AA_opfor_turrets pushBack _groupVehicles;
 			_group setBehaviour "AWARE";

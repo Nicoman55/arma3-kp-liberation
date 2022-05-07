@@ -24,7 +24,7 @@ params [
 private _capCount = 3;
 private _capRatio = 0.85;
 private _capRatioMin = 0.51;
-private _blufor = [_pos, _radius, GRLIB_side_friendly] call KPLIB_fnc_getUnitsCount;
+private _blufor = [_pos, _radius, GRLIB_side_friendly, false] call KPLIB_fnc_getUnitsCount;
 private _opfor = [_pos, _radius, GRLIB_side_enemy] call KPLIB_fnc_getUnitsCount;
 private _ratio = 0;
 

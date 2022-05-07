@@ -1125,6 +1125,34 @@ KP_liberation_small_storage_positions = [
     [2.4502,-1.79883,0.6]
 ];
 
+// Civilian activity modifier based on current day time
+KPLIB_civActivityDaytimeModifier = [
+	0.4,			// 0 h
+	0.4,			// 1 h
+	0.3,			// 2 h
+	0.2,			// 3 h
+	0.2,			// 4 h
+	0.4,			// 5 h
+	0.6,			// 6 h
+	0.8,			// 7 h
+	0.9,			// 8 h
+	1,				// 9 h
+	1,				// 10 h
+	1,				// 11 h
+	0.9,			// 12 h
+	0.8,			// 13 h
+	0.8,			// 14 h
+	0.9,			// 15 h
+	1,				// 16 h
+	1,				// 17 h
+	1,				// 18 h
+	1,				// 19 h
+	0.9,			// 20 h
+	0.9,			// 21 h
+	0.8,			// 22 h
+	0.7				// 23 h
+];
+
 // DO NOT CHANGE (unless you know what you are doing).
 GRLIB_endgame = 0;
 KP_liberation_production_interval = ceil (KP_liberation_production_interval / GRLIB_resources_multiplier);

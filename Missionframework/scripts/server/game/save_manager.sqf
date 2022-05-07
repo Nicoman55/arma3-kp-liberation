@@ -32,73 +32,46 @@ if (hasInterface) then {
     }];
 };
 
-// All classnames of objects which should be saved
-KPLIB_classnamesToSave = [toLower FOB_typename, toLower huron_typename];
+
+KPLIB_classnamesToSave = [toLower FOB_typename, toLower huron_typename];		// All classnames of objects which should be saved
 
 /*
     --- Locals ---
     Variables which are only used inside the save_manager.sqf
 */
-// All AI squads
-private _aiGroups = [];
-// Current campaign date and time
-private _dateTime = [];
-// Vehicles which shouldn't be handled in the kill manager
-private _noKillHandler = [toLower FOB_typename, toLower huron_typename];
-// All objects which should be loaded/saved
-private _objectsToSave = [];
-// All storages which are handled for resource persistence
-private _resourceStorages = [];
-// Collection array for the statistic values
-private _stats = [];
-// Collection array for the enemy weights
-private _weights = [];
-// All mines around FOBs
-private _allMines = [];
-// All unclaimed crates from crate spawning sectors
-private _allCrates = [];
+private _aiGroups =			[];													// All AI squads
+private _dateTime =			[];													// Current campaign date and time
+private _noKillHandler =	[toLower FOB_typename, toLower huron_typename];	// Vehicles which shouldn't be handled in the kill manager
+private _objectsToSave =	[];													// All objects which should be loaded/saved
+private _resourceStorages = [];													// All storages which are handled for resource persistence
+private _stats =			[];													// Collection array for the statistic values
+private _weights =			[];													// Collection array for the enemy weights
+private _allMines =			[];													// All mines around FOBs
+private _allCrates =		[];													// All unclaimed crates from crate spawning sectors
 
 /*
     --- Globals ---
     Initializes global variables which are used at several places in the framework
 */
-
-// Enemy weight for anti air
-air_weight = 33;
-// Enemy weight for anti armor
-armor_weight = 33;
-// Blufor sectors
-blufor_sectors = [];
-// Enemy combat readiness (0-100)
-combat_readiness = 0;
-// All FOBs
-GRLIB_all_fobs = [];
-// Player permissions data
-GRLIB_permissions = [];
-// Vehicle unlock links
-GRLIB_vehicle_to_military_base_links = [];
-// Enemy weight for anti infantry
-infantry_weight = 33;
-// Civilian reputation value (-100 - +100)
-KP_liberation_civ_rep = 0;
-// Clearances
-KP_liberation_clearances = [];
-// Strength value of the resistance forces
-KP_liberation_guerilla_strength = 0;
-// Logistic handling data
-KP_liberation_logistics = [];
-// Production handling data
-KP_liberation_production = [];
-// Factory markers to display the current available facilities
-KP_liberation_production_markers = [];
-// Radio tower classnames per radio tower sector
-KPLIB_sectorTowers = [];
-// Sectors under attack
-KPLIB_sectorsUnderAttack = [];
-// Global Intel resource
-resources_intel = 0;
-// State if the save is fully loaded
-save_is_loaded = false;
+air_weight =								33;									// Enemy weight for anti air
+armor_weight =								33;									// Enemy weight for anti armor
+blufor_sectors =							[];									// Blufor sectors
+combat_readiness =							0;									// Enemy combat readiness (0-100)
+GRLIB_all_fobs =							[];									// All FOBs
+GRLIB_permissions =						[];									// Player permissions data
+GRLIB_vehicle_to_military_base_links =	[];									// Vehicle unlock links
+infantry_weight =							33;									// Enemy weight for anti infantry
+KP_liberation_civ_rep =					0;									// Civilian reputation value (-100 - +100)
+KP_liberation_clearances =					[];									// Clearances
+KP_liberation_guerilla_strength =			0;									// Strength value of the resistance forces
+KP_liberation_logistics =					[];									// Logistic handling data
+KP_liberation_production =					[];									// Production handling data
+KP_liberation_production_markers =		[];									// Factory markers to display the current available facilities
+KPLIB_sectorTowers =						[];									// Radio tower classnames per radio tower sector
+KPLIB_sectorsUnderAttack =					[];									// Sectors under attack
+resources_intel =							0;									// Global Intel resource
+save_is_loaded =							false;								// State if the save is fully loaded
+KPLIB_AA_used_positions =					[];									// Sector positions already occupied by an AA turrets
 
 // Add all buildings for saving and kill manager ignore
 _noKillHandler append KPLIB_b_buildings_classes;
@@ -109,52 +82,50 @@ KPLIB_classnamesToSave append KPLIB_b_allVeh_classes;
 KPLIB_classnamesToSave append KPLIB_o_allVeh_classes;
 KPLIB_classnamesToSave append civilian_vehicles;
 
-// Remove duplicates
-KPLIB_classnamesToSave = KPLIB_classnamesToSave arrayIntersect KPLIB_classnamesToSave;
+KPLIB_classnamesToSave = KPLIB_classnamesToSave arrayIntersect KPLIB_classnamesToSave;	// Remove duplicates
 
 /*
     --- Statistic Variables ---
 */
-
-stats_ammo_produced = 0;
-stats_ammo_spent = 0;
-stats_blufor_soldiers_killed = 0;
-stats_blufor_soldiers_recruited = 0;
-stats_blufor_teamkills = 0;
-stats_blufor_vehicles_built = 0;
-stats_blufor_vehicles_killed = 0;
-stats_civilian_buildings_destroyed = 0;
-stats_civilian_vehicles_killed = 0;
-stats_civilian_vehicles_killed_by_players = 0;
-stats_civilian_vehicles_seized = 0;
-stats_civilians_healed = 0;
-stats_civilians_killed = 0;
-stats_civilians_killed_by_players = 0;
-stats_fobs_built = 0;
-stats_fobs_lost = 0;
-stats_fuel_produced = 0;
-stats_fuel_spent = 0;
-stats_hostile_battlegroups = 0;
-stats_ieds_detonated = 0;
-stats_opfor_killed_by_players = 0;
-stats_opfor_soldiers_killed = 0;
-stats_opfor_vehicles_killed = 0;
-stats_opfor_vehicles_killed_by_players = 0;
-stats_player_deaths = 0;
-stats_playtime = 0;
-stats_prisoners_captured = 0;
-stats_readiness_earned = 0;
-stats_reinforcements_called = 0;
-stats_resistance_killed = 0;
-stats_resistance_teamkills = 0;
-stats_resistance_teamkills_by_players = 0;
-stats_secondary_objectives = 0;
-stats_sectors_liberated = 0;
-stats_sectors_lost = 0;
-stats_spartan_respawns = 0;
-stats_supplies_produced = 0;
-stats_supplies_spent = 0;
-stats_vehicles_recycled = 0;
+stats_ammo_produced							= 0;
+stats_ammo_spent								= 0;
+stats_blufor_soldiers_killed					= 0;
+stats_blufor_soldiers_recruited				= 0;
+stats_blufor_teamkills							= 0;
+stats_blufor_vehicles_built					= 0;
+stats_blufor_vehicles_killed					= 0;
+stats_civilian_buildings_destroyed			= 0;
+stats_civilian_vehicles_killed				= 0;
+stats_civilian_vehicles_killed_by_players		= 0;
+stats_civilian_vehicles_seized				= 0;
+stats_civilians_healed							= 0;
+stats_civilians_killed							= 0;
+stats_civilians_killed_by_players				= 0;
+stats_fobs_lost								= 0;
+stats_fobs_built								= 0;
+stats_fuel_produced							= 0;
+stats_fuel_spent								= 0;
+stats_hostile_battlegroups						= 0;
+stats_ieds_detonated							= 0;
+stats_opfor_killed_by_players					= 0;
+stats_opfor_soldiers_killed					= 0;
+stats_opfor_vehicles_killed					= 0;
+stats_opfor_vehicles_killed_by_players		= 0;
+stats_player_deaths							= 0;
+stats_playtime									= 0;
+stats_prisoners_captured						= 0;
+stats_readiness_earned							= 0;
+stats_reinforcements_called					= 0;
+stats_resistance_killed						= 0;
+stats_resistance_teamkills						= 0;
+stats_resistance_teamkills_by_players			= 0;
+stats_secondary_objectives						= 0;
+stats_sectors_liberated						= 0;
+stats_sectors_lost								= 0;
+stats_spartan_respawns							= 0;
+stats_supplies_produced						= 0;
+stats_supplies_spent							= 0;
+stats_vehicles_recycled						= 0;
 
 // Prevent saving/duplication of objects placed in Eden
 {
@@ -174,74 +145,74 @@ if (!isNil "_saveData") then {
 
     [format ["Save data from version: %1", (_saveData select 0) joinstring "."], "SAVE"] call KPLIB_fnc_log;
 
-    _dateTime                                   = _saveData select  1;
-    _objectsToSave                              = _saveData select  2;
-    _resourceStorages                           = _saveData select  3;
-    _stats                                      = _saveData select  4;
-    _weights                                    = _saveData select  5;
-    _aiGroups                                   = _saveData select  6;
-    blufor_sectors                              = _saveData select  7;
-    combat_readiness                            = _saveData select  8;
-    GRLIB_all_fobs                              = _saveData select  9;
-    GRLIB_permissions                           = _saveData select 10;
-    GRLIB_vehicle_to_military_base_links        = _saveData select 11;
-    KP_liberation_civ_rep                       = _saveData select 12;
-    KP_liberation_clearances                    = _saveData select 13;
-    KP_liberation_guerilla_strength             = _saveData select 14;
-    KP_liberation_logistics                     = _saveData select 15;
-    KP_liberation_production                    = _saveData select 16;
-    KP_liberation_production_markers            = _saveData select 17;
-    resources_intel                             = _saveData select 18;
-    _allMines                                   = _saveData param [19, []];
-    _allCrates                                  = _saveData param [20, []];
-    KPLIB_sectorTowers                          = _saveData param [21, []];
-    KPLIB_AA_used_positions						= _saveData param [22, []];
-    KPLIB_AA_opfor_turret_types					= _saveData param [23, []];
+    _dateTime									= _saveData select  1;
+    _objectsToSave								= _saveData select  2;
+    _resourceStorages							= _saveData select  3;
+    _stats										= _saveData select  4;
+    _weights									= _saveData select  5;
+    _aiGroups									= _saveData select  6;
+    blufor_sectors								= _saveData select  7;
+    combat_readiness							= _saveData select  8;
+    GRLIB_all_fobs								= _saveData select  9;
+    GRLIB_permissions							= _saveData select 10;
+    GRLIB_vehicle_to_military_base_links		= _saveData select 11;
+    KP_liberation_civ_rep						= _saveData select 12;
+    KP_liberation_clearances					= _saveData select 13;
+    KP_liberation_guerilla_strength			= _saveData select 14;
+    KP_liberation_logistics					= _saveData select 15;
+    KP_liberation_production					= _saveData select 16;
+    KP_liberation_production_markers			= _saveData select 17;
+    resources_intel							= _saveData select 18;
+    _allMines									= _saveData param [19, []];
+    _allCrates									= _saveData param [20, []];
+    KPLIB_sectorTowers							= _saveData param [21, []];
+    KPLIB_AA_used_positions					= _saveData param [22, []];
+    KPLIB_AA_opfor_turret_types				= _saveData param [23, []];
 
-    stats_ammo_produced                         = _stats select  0;
-    stats_ammo_spent                            = _stats select  1;
-    stats_blufor_soldiers_killed                = _stats select  2;
-    stats_blufor_soldiers_recruited             = _stats select  3;
-    stats_blufor_teamkills                      = _stats select  4;
-    stats_blufor_vehicles_built                 = _stats select  5;
-    stats_blufor_vehicles_killed                = _stats select  6;
-    stats_civilian_buildings_destroyed          = _stats select  7;
-    stats_civilian_vehicles_killed              = _stats select  8;
-    stats_civilian_vehicles_killed_by_players   = _stats select  9;
-    stats_civilian_vehicles_seized              = _stats select 10;
-    stats_civilians_healed                      = _stats select 11;
-    stats_civilians_killed                      = _stats select 12;
-    stats_civilians_killed_by_players           = _stats select 13;
-    stats_fobs_built                            = _stats select 14;
-    stats_fobs_lost                             = _stats select 15;
-    stats_fuel_produced                         = _stats select 16;
-    stats_fuel_spent                            = _stats select 17;
-    stats_hostile_battlegroups                  = _stats select 18;
-    stats_ieds_detonated                        = _stats select 19;
-    stats_opfor_killed_by_players               = _stats select 20;
-    stats_opfor_soldiers_killed                 = _stats select 21;
-    stats_opfor_vehicles_killed                 = _stats select 22;
-    stats_opfor_vehicles_killed_by_players      = _stats select 23;
-    stats_player_deaths                         = _stats select 24;
-    stats_playtime                              = _stats select 25;
-    stats_prisoners_captured                    = _stats select 26;
-    stats_readiness_earned                      = _stats select 27;
-    stats_reinforcements_called                 = _stats select 28;
-    stats_resistance_killed                     = _stats select 29;
-    stats_resistance_teamkills                  = _stats select 30;
-    stats_resistance_teamkills_by_players       = _stats select 31;
-    stats_secondary_objectives                  = _stats select 32;
-    stats_sectors_liberated                     = _stats select 33;
-    stats_sectors_lost                          = _stats select 34;
-    stats_spartan_respawns                      = _stats select 35;
-    stats_supplies_produced                     = _stats select 36;
-    stats_supplies_spent                        = _stats select 37;
-    stats_vehicles_recycled                     = _stats select 38;
+    stats_ammo_produced							= _stats select  0;
+    stats_ammo_spent								= _stats select  1;
+    stats_blufor_soldiers_killed					= _stats select  2;
+    stats_blufor_soldiers_recruited				= _stats select  3;
+    stats_blufor_teamkills							= _stats select  4;
+    stats_blufor_vehicles_built					= _stats select  5;
+    stats_blufor_vehicles_killed					= _stats select  6;
+    stats_civilian_buildings_destroyed			= _stats select  7;
+    stats_civilian_vehicles_killed				= _stats select  8;
+    stats_civilian_vehicles_killed_by_players		= _stats select  9;
+    stats_civilian_vehicles_seized				= _stats select 10;
+    stats_civilians_healed							= _stats select 11;
+    stats_civilians_killed							= _stats select 12;
+    stats_civilians_killed_by_players				= _stats select 13;
+    stats_fobs_built								= _stats select 14;
+    stats_fobs_lost								= _stats select 15;
+    stats_fuel_produced							= _stats select 16;
+    stats_fuel_spent								= _stats select 17;
+    stats_hostile_battlegroups						= _stats select 18;
+    stats_ieds_detonated							= _stats select 19;
+    stats_opfor_killed_by_players					= _stats select 20;
+    stats_opfor_soldiers_killed					= _stats select 21;
+    stats_opfor_vehicles_killed					= _stats select 22;
+    stats_opfor_vehicles_killed_by_players		= _stats select 23;
+    stats_player_deaths							= _stats select 24;
+    stats_playtime									= _stats select 25;
+    stats_prisoners_captured						= _stats select 26;
+    stats_readiness_earned							= _stats select 27;
+    stats_reinforcements_called					= _stats select 28;
+    stats_resistance_killed						= _stats select 29;
+    stats_resistance_teamkills						= _stats select 30;
+    stats_resistance_teamkills_by_players			= _stats select 31;
+    stats_secondary_objectives						= _stats select 32;
+    stats_sectors_liberated						= _stats select 33;
+    stats_sectors_lost								= _stats select 34;
+    stats_spartan_respawns							= _stats select 35;
+    stats_supplies_produced						= _stats select 36;
+    stats_supplies_spent							= _stats select 37;
+    stats_vehicles_recycled						= _stats select 38;
 
     // Extract weigths from collection array
-    infantry_weight = _weights select 0;
-    armor_weight = _weights select 1;
-    air_weight = _weights select 2;
+    infantry_weight	= _weights select 0;
+    armor_weight		= _weights select 1;
+    air_weight			= _weights select 2;
 
     // Set correct resistance standing
     private _resistanceEnemy = [0, 1] select (KP_liberation_civ_rep < 25);
@@ -257,8 +228,8 @@ if (!isNil "_saveData") then {
     // Apply current date and time
     if (_dateTime isEqualType []) then {
         setDate _dateTime;
-    } else {
-        setDate [2045, 6, 6, _dateTime, 0]; // Compatibility for older save data
+    // } else {
+        // setDate [2045, 6, 6, _dateTime, 0]; // Compatibility for older save data
     };
 
     // Create clearances

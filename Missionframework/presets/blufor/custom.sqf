@@ -479,3 +479,9 @@ elite_vehicles = [
     "B_Plane_Fighter_01_Stealth_F",                                     // F/A-181 Black Wasp II (Stealth)
     "B_T_VTOL_01_armed_F"                                               // V-44 X Blackfish (Armed)
 ];
+
+// UAVS which will not be taken into account when evaluating sector takeover
+KP_unarmed_UAVS = [
+    "B_UAV_01_F",                                             			// AR-2 Darter
+    "B_UAV_06_F"                                             			// AL-6 Pelican (Cargo)
+];

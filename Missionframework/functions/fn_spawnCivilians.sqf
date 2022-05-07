@@ -2,7 +2,7 @@
     File: fn_spawnCivilians.sqf
     Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
     Date: 2019-12-03
-    Last Update: 2020-04-05
+    Last Update: 2022-05-07
     License: MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
@@ -31,7 +31,9 @@ if (_sector in sectors_bigtown) then {
     _amount = _amount + 10;
     _spread = 2.5;
 };
-_amount = _amount * (sqrt (GRLIB_unitcap));
+_amount = round(_amount * (sqrt (GRLIB_unitcap)));
+
+_amount = round(_amount * KPLIB_civActivityDaytimeModifier #floor dayTime);
 
 // Spawn civilians
 private _grp = grpNull;
@@ -50,3 +52,4 @@ for "_i" from 1 to _amount do {
 };
 
 _civs
+

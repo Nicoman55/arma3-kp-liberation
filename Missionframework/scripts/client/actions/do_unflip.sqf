@@ -1,12 +1,12 @@
 params [ "_veh" ];
-
 if (isNull _veh ) exitWith {};
 
 // Original unflipping
-if 	(KP_liberation_unflip_method == 0) exitWith {
+if (KP_liberation_unflip_method == 0) exitWith {
     _veh setpos [(getpos _veh) select 0,(getpos _veh) select 1, 0.5];
     _veh setVectorUp surfaceNormal position _veh;
 };
+
 // Vet's method
 private _upsideDown = (vectorUp _veh vectorDotProduct surfaceNormal getPos _veh) < -0.80;
 private _bank = _veh call BIS_fnc_getPitchBank select 1;

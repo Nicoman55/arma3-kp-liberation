@@ -10,14 +10,14 @@ while {true} do {
     if ([5] call KPLIB_fnc_hasPermission) then {
         _detected_vehicles = ((getpos player) nearEntities [["Tank","APC","IFV","Car"], veh_action_distance]) select {
 			(count crew _x == 0 || unitIsUAV _x) &&
-            ((locked _x == 0 || locked _x == 1)) &&
+            (locked _x == 0 || locked _x == 1) &&
             (_x distance startbase > 1000)
         };
         {
             _next_vehicle = _x;
             _next_vehicle_already_in_list = false;
             {
-                if (_x #0) == _next_vehicle) then {
+                if (_x #0 == _next_vehicle) then {
                     _next_vehicle_already_in_list = true;
                 };
             } foreach _unflippable_vehicles;
@@ -37,13 +37,13 @@ while {true} do {
 
             if ( !_next_vehicle_already_in_list ) then {
                 (_next_vehicle #0) removeAction (_next_vehicle #1);
-                _unflippable_vehicles = _unflippable_vehicles - [ _next_vehicle ];
+                _unflippable_vehicles = _unflippable_vehicles - [_next_vehicle];
             };
         } foreach _unflippable_vehicles;
     } else {
         {
             (_x #0) removeAction (_x #1);
-            _unflippable_vehicles = _unflippable_vehicles - [ _x ];
+            _unflippable_vehicles = _unflippable_vehicles - [_x];
         } foreach _unflippable_vehicles;
     };
     sleep 3;
