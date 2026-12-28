@@ -11,7 +11,7 @@ while { GRLIB_endgame == 0 } do {
     sleep (random 30);
 
     while {  [] call KPLIB_fnc_getOpforCap > GRLIB_patrol_cap } do {
-            sleep (random 30);
+		sleep (random 30);
     };
 
     _grp = grpNull;
@@ -40,13 +40,14 @@ while { GRLIB_endgame == 0 } do {
         } else {
             _vehicle_object = [_sector_spawn_pos, [] call KPLIB_fnc_getAdaptiveVehicle] call KPLIB_fnc_spawnVehicle;
         };
-
+		if (isNull _vehicle_object) exitWith {};
         sleep 0.5;
         _grp = group ((crew _vehicle_object) select 0);
     };
-
+	
+	if (isNull _grp) exitWith {};
     [_grp] spawn patrol_ai;
-
+	
     _started_time = time;
     _patrol_continue = true;
 

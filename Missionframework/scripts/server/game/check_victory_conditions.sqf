@@ -1,5 +1,26 @@
 sleep 5;
 
+// The sectors are done, only the enemy fleet is still there (param VictoryFleet)
+if (GRLIB_endgame != 1 && {[] call KPLIB_victorySectors} && {!([] call KPLIB_victoryFleetDone)}) then {
+    if ((KPLIB_fleet select 0) isEqualTo 1) then {
+        ["STR_KPLIB_FLEET_REMAINS", [], false, "HQ"] remoteExec ["KPLIB_fnc_carrierRadio", 0];
+    } else {
+        // Everything is taken, but the fleet is not here yet: last battle in 30 real minutes
+        if !(missionNamespace getVariable ["KPLIB_fleetLastBattle", false]) then {
+            KPLIB_fleetLastBattle = true;
+            private _hours = [KPLIB_carrier select 1] call KPLIB_fnc_carrierHours;
+            private _soon = _hours + 0.5 * timeMultiplier;
+            KPLIB_fleetArrival = [_soon, KPLIB_fleetArrival min _soon] select (KPLIB_fleetArrival >= 0);
+            ["STR_KPLIB_FLEET_LASTBATTLE", [ceil ((KPLIB_fleetArrival - _hours) / timeMultiplier * 60) max 1], false, "HQ"] remoteExec ["KPLIB_fnc_carrierRadio", 0];
+            [format ["Fleet: last battle, arrival at hour %1", KPLIB_fleetArrival], "FLEET"] call KPLIB_fnc_log;
+            if ((KPLIB_carrier select 0) < 2) then {
+                KPLIB_carrier set [0, 1];
+                KPLIB_carrier set [3, _hours];      // the carrier leaves at once
+            };
+        };
+    };
+};
+
 if ([] call KP_liberation_victoryCheck && GRLIB_endgame != 1) then {
     GRLIB_endgame = 1;
     publicVariable "GRLIB_endgame";
@@ -48,6 +69,8 @@ if ([] call KP_liberation_victoryCheck && GRLIB_endgame != 1) then {
     publicstats pushback stats_supplies_spent;
     publicstats pushback stats_vehicles_recycled;
     publicstats pushback _rabbits;
+    private _fleet = [(missionNamespace getVariable ["KPLIB_fleet", [0]]) select 0, missionNamespace getVariable ["NIC_FLEET_stats", [0, 0, 0, 0, 0]]];
+    publicstats pushback _fleet;
 
     publicstats remoteExec ["remote_call_endgame"];
 
@@ -97,6 +120,7 @@ if ([] call KP_liberation_victoryCheck && GRLIB_endgame != 1) then {
     [format ["IEDs detonated: %1", stats_ieds_detonated], "MISSION END"] call KPLIB_fnc_log;
     [format ["Number of Potato 01 losses: %1", stats_spartan_respawns], "MISSION END"] call KPLIB_fnc_log;
     [format ["Rabbits killed: %1", _rabbits], "MISSION END"] call KPLIB_fnc_log;
+    [format ["Enemy fleet: state %1, [shells, cruise missiles, drones lost, ships sunk, ships in total] %2", _fleet select 0, _fleet select 1], "MISSION END"] call KPLIB_fnc_log;
     ["------------------------------------", "MISSION END"] call KPLIB_fnc_log;
 
     sleep 20;

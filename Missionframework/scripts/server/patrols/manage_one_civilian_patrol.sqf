@@ -116,5 +116,5 @@ while { GRLIB_endgame == 0 } do {
         };
     };
 
-    sleep 150 + (random (150));
+    sleep (150 + random 150);
 };

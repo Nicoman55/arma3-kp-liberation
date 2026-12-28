@@ -11,6 +11,15 @@ KP_liberation_civrep_debug = ["DebugCivRep", 0] call bis_fnc_getParamValue;
 KP_liberation_savegame_debug = ["DebugSave", 0] call bis_fnc_getParamValue;
 KP_liberation_asymmetric_debug = ["DebugAsymmetric", 0] call bis_fnc_getParamValue;
 KP_liberation_logistic_debug = ["DebugLogistic", 0] call bis_fnc_getParamValue;
+
+
+
+
+KPLIB_service_debug = ["DebugService", 0] call bis_fnc_getParamValue;
+
+
+
+
 KP_liberation_sectorspawn_debug = ["DebugSectorSpawn", 0] call bis_fnc_getParamValue;
 KP_liberation_kill_debug = ["DebugKill", 0] call bis_fnc_getParamValue;
 KP_liberation_production_debug = ["DebugProduction", 0] call bis_fnc_getParamValue;
@@ -41,6 +50,7 @@ if(isServer) then {
     ["--- Mission Options ---", "PARAM"] call KPLIB_fnc_log;
     GET_PARAM(GRLIB_unitcap, "Unitcap", 2);
 	GET_PARAM(GRLIB_difficulty_modifier, "Difficulty", 5);
+    KPLIB_difficultyLevel = GRLIB_difficulty_modifier; publicVariable "KPLIB_difficultyLevel";      // 0-7, the other variable becomes a factor below
     GET_PARAM(GRLIB_csat_aggressivity, "Aggressivity", 4);
     GET_PARAM_BOOL(GRLIB_adaptive_opfor, "AdaptToPlayercount", 1);
     GET_PARAM(GRLIB_civilian_activity, "Civilians", 1);
@@ -59,6 +69,7 @@ if(isServer) then {
     GET_PARAM_BOOL(KPLIB_directArsenal, "DirectArsenal", 0);
     GET_PARAM_BOOL(KP_liberation_playermenu, "PlayerMenu", 1);
 	GET_PARAM(KP_liberation_victoryCondition, "VictoryCondition", 4);
+	GET_PARAM(KPLIB_victoryFleet, "VictoryFleet", 0);
 
     // Deactivate BI Revive when ACE Medical is running
     if (isClass (configfile >> "CfgPatches" >> "ace_medical")) then {
@@ -88,6 +99,22 @@ if(isServer) then {
     GET_PARAM_BOOL(KP_liberation_mobilearsenal, "MobileArsenal", 0);
     GET_PARAM_BOOL(KPLIB_respawnOnAttackedSectors, "AttackedSectorRespawn", 0);
     GET_PARAM_BOOL(KP_liberation_ailogistics, "AiLogistics", 1);
+	
+	
+	
+	
+	
+	
+	
+	GET_PARAM_BOOL(KPLIB_AIservice, "AiServiceModule", 1);
+    GET_PARAM(KPLIB_carrierDeparture, "CarrierDeparture", 0);
+	
+	
+	
+	
+	
+	
+	
     GET_PARAM_BOOL(KP_liberation_cr_param_buildings, "CR_Building", 0);
 	GET_PARAM(GRLIB_halo_param, "HaloJump", 0);
 
@@ -213,6 +240,17 @@ switch (KP_liberation_victoryCondition) do {
     };
 };
 
+// Parameter "VictoryFleet": the enemy fleet has to be destroyed as well. Counts only if there is a fleet, or one will come (fleet_manager.sqf)
+KPLIB_victorySectors = KP_liberation_victoryCheck;
+KPLIB_victoryFleetDone = {
+    private _state = (missionNamespace getVariable ["KPLIB_fleet", [0]]) select 0;      // 0 not here yet, 1 at sea, 2 destroyed
+    KPLIB_victoryFleet isEqualTo 0 || {_state isEqualTo 2} || {
+        // switched off or mods not loaded: nothing to wait for, unless ships are really there
+        !([] call (missionNamespace getVariable ["KPLIB_fleetEnabled", {false}])) && {(missionNamespace getVariable ["NIC_FLEET_ships", []]) isEqualTo []}
+    }
+};
+KP_liberation_victoryCheck = {([] call KPLIB_victorySectors) && {[] call KPLIB_victoryFleetDone}};
+
 if (!isDedicated && hasInterface) then {
     // Create diary section for an overview of actual mission parameters
     player createDiarySubject ["parameters", "Mission Parameters"];
@@ -327,6 +365,10 @@ if (!isDedicated && hasInterface) then {
     };
     _text = _text + format ["<font color='#ff8000'>%1</font><br />%2<br /><br />", _param, _value];
 
+    _param = localize "STR_PARAMS_VICTORYFLEET";
+    _value = [localize "STR_PARAMS_NO", localize "STR_PARAMS_YES"] select (KPLIB_victoryFleet isEqualTo 1);
+    _text = _text + format ["<font color='#ff8000'>%1</font><br />%2<br /><br />", _param, _value];
+
     _param = localize "STR_A3_ReviveMode";
     _value = if (bis_reviveParam_mode == 1) then {localize "STR_A3_EnabledForAllPlayers";} else {localize "STR_A3_Disabled";};
     _text = _text + format ["<font color='#ff8000'>%1</font><br />%2<br /><br />", _param, _value];
@@ -405,6 +447,21 @@ if (!isDedicated && hasInterface) then {
     _value = if (KP_liberation_ailogistics) then {localize "STR_PARAMS_ENABLED";} else {localize "STR_PARAMS_DISABLED";};
     _text = _text + format ["<font color='#ff8000'>%1</font><br />%2<br /><br />", _param, _value];
 
+
+
+
+
+
+	_param = localize "STR_PARAMS_AISERVICE";
+    _value = if (KPLIB_AIservice) then {localize "STR_PARAMS_ENABLED";} else {localize "STR_PARAMS_DISABLED";};
+    _text = _text + format ["<font color='#ff8000'>%1</font><br />%2<br /><br />", _param, _value];
+	
+	
+	
+	
+	
+	
+	
     _param = localize "STR_PARAM_CR_BUILDING";
     _value = if (KP_liberation_cr_param_buildings) then {localize "STR_PARAM_CR_DAMAGED";} else {localize "STR_PARAM_CR_DESTROYED";};
     _text = _text + format ["<font color='#ff8000'>%1</font><br />%2<br /><br />", _param, _value];

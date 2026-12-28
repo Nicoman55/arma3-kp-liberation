@@ -83,7 +83,10 @@ while { dialog && (alive player) && edit_loadout == 0 } do {
     if ( load_loadout > 0 ) then {
         private _loaded_loadout = _loadouts_data select (lbCurSel 201);
         if (KP_liberation_ace && KP_liberation_arsenal_type) then {
-            player setUnitLoadout (_loaded_loadout select 1);
+            // 2026-12-15: current ACE saves loadouts as CBA extended loadouts [loadout, extended info];
+            // setUnitLoadout ignored that silently (nothing happened, but "loadout loaded" was shown).
+            // CBA_fnc_setLoadout takes both the old and the new format.
+            [player, _loaded_loadout select 1] call CBA_fnc_setLoadout;
         } else {
             [player, [profileNamespace, _loaded_loadout]] call BIS_fnc_loadInventory;
         };
@@ -116,7 +119,7 @@ while { dialog && (alive player) && edit_loadout == 0 } do {
         };
         load_from_player = -1;
     };
-
+	
     sleep 0.1;
 };
 
@@ -136,3 +139,6 @@ if ( edit_loadout > 0 ) then {
         [_backpack] call KPLIB_fnc_checkGear;
     };
 };
+
+if !(isNil "NIC_GRP_pilotsReady") then {[player] call NIC_GRP_fnc_AddActionAttachParachute};  // support for my paradrop mod
+// diag_log formatText ["%1%2%3%4%5%6%7", time, "s  open_arsenal"];

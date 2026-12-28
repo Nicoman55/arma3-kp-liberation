@@ -11,12 +11,11 @@ if (isServer) then {
             if (KP_liberation_kill_debug > 0) then {["_unit is local to server", "KILL"] call KPLIB_fnc_log;};
         } else {
             if (KP_liberation_kill_debug > 0) then {["_unit is not local to server", "KILL"] call KPLIB_fnc_log;};
-            if (isNil "KP_liberation_ace_killer") then {KP_liberation_ace_killer = objNull;};
-            waitUntil {sleep 0.5; !(isNull KP_liberation_ace_killer)};
-            if (KP_liberation_kill_debug > 0) then {["KP_liberation_ace_killer received on server", "KILL"] call KPLIB_fnc_log;};
-            _killer = KP_liberation_ace_killer;
-            KP_liberation_ace_killer = objNull;
-            publicVariable "KP_liberation_ace_killer";
+            // The owner of the unit stores the killer on the unit itself (may be objNull, e.g. bled out prisoner)
+            private _timeout = time + 10;
+            waitUntil {sleep 0.5; isNull _unit || {!isNil {_unit getVariable "KPLIB_aceKiller"}} || {time > _timeout}};
+            _killer = _unit getVariable ["KPLIB_aceKiller", _killer];
+            if (KP_liberation_kill_debug > 0) then {[format ["KPLIB_aceKiller on server: %1", _killer], "KILL"] call KPLIB_fnc_log;};
         };
     };
 
@@ -162,8 +161,7 @@ if (isServer) then {
     // Get Killer and send it to server, when ACE enabled, via lastDamageSource
     if (KP_liberation_ace && local _unit) then {
         if (KP_liberation_kill_debug > 0) then {[format ["_unit is local to: %1", debug_source], "KILL"] remoteExecCall ["KPLIB_fnc_log", 2];};
-        KP_liberation_ace_killer = _unit getVariable ["ace_medical_lastDamageSource", _killer];
-        publicVariable "KP_liberation_ace_killer";
+        _unit setVariable ["KPLIB_aceKiller", _unit getVariable ["ace_medical_lastDamageSource", _killer], true];
     };
 };
 

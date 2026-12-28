@@ -1,8 +1,10 @@
 waitUntil {!isNil "save_is_loaded"};
 waitUntil {save_is_loaded};
 
-// Check if there is no FOB yet (new campaign)
-if (GRLIB_all_fobs isEqualTo []) then {
+// Check if there is no FOB yet (new campaign). Not after the carrier has departed: the carrier
+// manager then provides an emergency FOB box on the island instead of one on the (gone) deck.
+waitUntil {!isNil "KPLIB_carrierDeparted"};
+if (GRLIB_all_fobs isEqualTo [] && {!KPLIB_carrierDeparted}) then {
 
     // Prebuild FOB (parameter setting) or spawn FOB box
     if (GRLIB_build_first_fob) then {

@@ -20,6 +20,7 @@ if (((_this select 3) select 0) == KP_liberation_small_storage_building) then {
     _building allowdamage false;
     _building setVehicleLock "LOCKED";
     _building enableSimulationGlobal false;
+    [_building] call KPLIB_fnc_tintBlock;                                       // 'Tinter Furniture': never furnish the moving preview
 
     _dist = 0.6 * (sizeOf ((_this select 3) select 0));
     if (_dist < 3.5) then { _dist = 3.5 };
@@ -67,12 +68,14 @@ if (((_this select 3) select 0) == KP_liberation_small_storage_building) then {
     GRLIB_ui_notif = "";
 
     if (!alive player || build_confirmed == 3) then {
+        [_building] call KPLIB_fnc_tintBlock;
         deleteVehicle _building;
     };
 
     if (build_confirmed == 2) then {
         _vehpos = getpos _building;
         _vehdir = getdir _building;
+        [_building] call KPLIB_fnc_tintBlock;
         deleteVehicle _building;
         sleep 0.1;
         _building = ((_this select 3) select 0) createVehicle _truepos;

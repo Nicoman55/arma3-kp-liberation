@@ -24,6 +24,9 @@ if ((_unit isKindOf "Man") && (alive _unit) && (side group _unit == GRLIB_side_e
         sleep 1;
         private _grp = createGroup [GRLIB_side_civilian, true];
         [_unit] joinSilent _grp;
+        // Forget who wounded him as an enemy: only damage done from now on counts as killing a civilian (kill_manager.sqf)
+        _unit setVariable ["ace_medical_lastDamageSource", objNull, true];
+        _unit setVariable ["ace_medical_lastInstigator", objNull, true];
         if (KP_liberation_ace) then {
             ["ace_captives_setSurrendered", [_unit, true], _unit] call CBA_fnc_targetEvent;
         } else {

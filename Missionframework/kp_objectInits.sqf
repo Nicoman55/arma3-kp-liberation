@@ -67,6 +67,18 @@ KPLIB_objectInits = [
         }
     ],
 
+    // Sliding doors of the airport hangar
+    [
+        ["Land_Airport_01_hangar_F"],
+        {
+            [_this] spawn {
+                params ["_hangar"];
+                waitUntil {sleep 0.1; time > 0};
+                [_hangar] remoteExecCall ["KPLIB_fnc_addActionsHangar", 0, _hangar];
+            };
+        }
+    ],
+
     // Add ViV action to Arsenal crate
     [
         [Arsenal_typename],
@@ -88,7 +100,21 @@ KPLIB_objectInits = [
     // Add ACE variables to corresponding building types
     [
         [KP_liberation_recycle_building],
-        {_this setVariable ["ace_isRepairFacility", 1, true];}
+        {
+            // parameter "AI Service Module": no free repair at the depot, the engineers do it
+            private _service = missionNamespace getVariable ["KPLIB_engineersActive", false];
+            _this setVariable ["ace_isRepairFacility", [1, 0] select _service, true];
+            if (_service) then {_this setRepairCargo 0;};
+        }
+    ],
+    [
+        vehicle_repair_sources,
+        {
+            if (missionNamespace getVariable ["KPLIB_engineersActive", false]) then {
+                _this setVariable ["ACE_isRepairVehicle", 0, true];
+                _this setRepairCargo 0;
+            };
+        }
     ],
     [
         KP_liberation_medical_facilities,

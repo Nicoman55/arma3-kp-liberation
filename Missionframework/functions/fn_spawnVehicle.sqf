@@ -32,20 +32,17 @@ if (!canSuspend) exitWith {_this spawn KPLIB_fnc_spawnVehicle};
 private _newvehicle = objNull;
 private _spawnpos = [];
 
-if (_precise) then {
-    // Directly use given pos, if precise placement is true
+if (_precise) then {		// if precise placement is true, use given pos 
     _spawnpos = _pos;
-} else {
-    // Otherwise find a suitable position for vehicle spawning near given pos
-    private _i = 0;
-    while {_spawnPos isEqualTo []} do {
-        _i = _i + 1;
-        _spawnpos = (_pos getPos [random 150, random 360]) findEmptyPosition [10, 100, _classname];
-        if (_i isEqualTo 10) exitWith {};
-    };
+} else {				    // else find a suitable position for vehicle spawning near given pos
+	for "_i" from 1 to 10 do {
+		_spawnpos = (_pos getPos [random 150, random 360]) findEmptyPosition [10, 100, _classname];
+		if (count _spawnPos > 0) exitWith {};
+	};
 };
 
-if (_spawnPos isEqualTo zeroPos) exitWith {
+// if (_spawnPos isEqualTo zeroPos) exitWith {
+if (count _spawnPos == 0) exitWith {
     ["No suitable spawn position found."] call BIS_fnc_error;
     [format ["Couldn't find spawn position for %1 around position %2", _classname, _pos], "WARNING"] call KPLIB_fnc_log;
     objNull

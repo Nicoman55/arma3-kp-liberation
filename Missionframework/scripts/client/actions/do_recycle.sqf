@@ -10,6 +10,7 @@ private _cfg = configFile >> "cfgVehicles";
 private _suppMulti = 0.5;
 private _ammoMulti = 0.5;
 private _fuelMulti = 0.5;
+private _ammoCost = 0;          // price of the missing ammo
 
 if !(
     ((toLower _type) in KPLIB_b_buildings_classes) ||
@@ -38,39 +39,31 @@ if !(
     if (_type in boats_names) then {
         _suppMulti = (((_vehToRecycle getHitPointDamage "HitEngine") - 1) * -1);
     };
+
+    // parameter "AI Service Module": all damaged parts and used up magazines count, same calculation as for the service
+    if (missionNamespace getVariable ["KPLIB_engineersActive", false]) then {
+        ([_vehToRecycle] call KPLIB_fnc_getVehicleCondition) params ["_health", "_ammo", "_fuel"];
+        _suppMulti = _health;
+        _ammoMulti = [1, 0] select (_ammo < 0);
+        _ammoCost = [_vehToRecycle, 1 - _ammo] call KPLIB_fnc_getRearmCost;
+        // A battery is charged for supplies, so its charge must not give any fuel back
+        _fuelMulti = [_fuel, 1] select ([_vehToRecycle] call KPLIB_fnc_isElectric);
+    };
 };
 
 private _price_s = 0;
 private _price_a = 0;
 private _price_f = 0;
 
-if ((toLower _type) in KPLIB_o_allVeh_classes) then {
-    if (_vehToRecycle isKindOf "Car") then {
-        _price_s = round (60 * _suppMulti);
-        _price_a = round (25 * _ammoMulti);
-        _price_f = round (40 * _fuelMulti);
-    };
-    if (_vehToRecycle isKindOf "Tank") then {
-        _price_s = round (150 * _suppMulti);
-        _price_a = round (120 * _ammoMulti);
-        _price_f = round (100 * _fuelMulti);
-    };
-    if (_vehToRecycle isKindOf "Air") then {
-        _price_s = round (250 * _suppMulti);
-        _price_a = round (200 * _ammoMulti);
-        _price_f = round (150 * _fuelMulti);
-    };
-} else {
-    private _objectinfo = ((light_vehicles + heavy_vehicles + air_vehicles + static_vehicles + support_vehicles + buildings) select {_type == (_x select 0)}) select 0;
-    _price_s = round ((_objectinfo select 1) * GRLIB_recycling_percentage * _suppMulti);
-    _price_a = round ((_objectinfo select 2) * GRLIB_recycling_percentage * _ammoMulti);
-    _price_f = round ((_objectinfo select 3) * GRLIB_recycling_percentage * _fuelMulti);
-};
+([_vehToRecycle] call KPLIB_fnc_getRecycleValue) params ["_value_s", "_value_a", "_value_f"];
+_price_s = round (_value_s * _suppMulti);
+_price_a = round (((_value_a * _ammoMulti) - _ammoCost) max 0);
+_price_f = round (_value_f * _fuelMulti);
 
 createDialog "liberation_recycle";
 waitUntil {sleep 0.1; dialog};
 
-ctrlSetText [134, format [localize "STR_RECYCLING_YIELD", getText (_cfg >> _type >> "displayName")]];
+ctrlSetText [134, format [localize "STR_RECYCLING_YIELD", [getText (_cfg >> _type >> "displayName"), localize "STR_ELITE_UGV"] select (_vehToRecycle getVariable ["KPLIB_eliteUgv", false])]];
 ctrlSetText [131, format ["%1", _price_s]];
 ctrlSetText [132, format ["%1", _price_a]];
 ctrlSetText [133, format ["%1", _price_f]];

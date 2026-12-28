@@ -1,4 +1,5 @@
 private _grp = _this select 0;
+if (isNull _grp) exitWith {};
 private _waypoint = [];
 if ( isNil "reinforcements_sector_under_attack" ) then { reinforcements_sector_under_attack = "" };
 

@@ -38,7 +38,7 @@ class KPPLM_dialog {
             idc = 758031;
             text = "$STR_KPPLM_RANK";
             x = KP_GETCX(KP_X_VAL_C,KP_WIDTH_VAL_C,0,1);
-            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,1,16);
+            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,11,192);
             w = KP_GETW(KP_WIDTH_VAL_C,2);
             h = KP_GETH(KP_HEIGHT_VAL_C,24);
         };
@@ -46,13 +46,20 @@ class KPPLM_dialog {
         class KP_TextScore: KP_TextRank {
             idc = 758033;
             text = "$STR_KPPLM_SCORE";
-            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,5,48);
+            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,17,192);
         };
 
         class KP_TextPlaytime: KP_TextRank {
             idc = 758035;
             text = "$STR_KPPLM_PLAYTIME";
-            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,7,48);
+            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,23,192);
+        };
+
+        // In-game time since the start of the campaign, also shown without KP Ranks
+        class KP_TextCampaign: KP_TextRank {
+            idc = -1;
+            text = "$STR_KPPLM_CAMPAIGNTIME";
+            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,29,192);
         };
 
         class KP_NoRanks: KP_LabelPlayer {
@@ -132,7 +139,7 @@ class KPPLM_dialog {
             style = 2;
             text = "";
             x = KP_GETCX(KP_X_VAL_C,KP_WIDTH_VAL_C,1,2);
-            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,1,16);
+            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,11,192);
             w = KP_GETW(KP_WIDTH_VAL_C,2);
             h = KP_GETH(KP_HEIGHT_VAL_C,24);
         };
@@ -140,13 +147,19 @@ class KPPLM_dialog {
         class KP_PlayerScore: KP_PlayerRank {
             idc = 758034;
             text = "";
-            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,5,48);
+            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,17,192);
         };
 
         class KP_PlayerTime: KP_PlayerRank {
             idc = 758036;
             text = "";
-            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,7,48);
+            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,23,192);
+        };
+
+        class KP_CampaignTime: KP_PlayerRank {
+            idc = 7580318;
+            text = "";
+            y = KP_GETCY(KP_Y_VAL_C,KP_HEIGHT_VAL_C,29,192);
         };
 
         class KP_GroupList: KPGUI_PRE_ListBox {

@@ -12,6 +12,12 @@ if (GRLIB_param_wipe_savegame_1 == 1 && GRLIB_param_wipe_savegame_2 == 1) then {
     ["No save wipe", "SAVE"] call KPLIB_fnc_log;
 };
 
+// parameter "AI Service Module": vehicles keep damage, fuel and ammo. Fixed until the next mission start
+KPLIB_engineersActive = KPLIB_AIservice;
+publicVariable "KPLIB_engineersActive";
+KPLIB_svcSuspended = false;                 // all service suspended with the menu "Service Overview"
+[format ["Engineers service: %1", KPLIB_engineersActive], "SERVICE"] call KPLIB_fnc_log;
+
 // Auto save when last player exits
 if (hasInterface) then {
     [] spawn {
@@ -72,6 +78,8 @@ KPLIB_sectorsUnderAttack =					[];									// Sectors under attack
 resources_intel =							0;									// Global Intel resource
 save_is_loaded =							false;								// State if the save is fully loaded
 KPLIB_AA_used_positions =					[];									// Sector positions already occupied by an AA turrets
+KPLIB_carrier =							[];									// Carrier departure [state, startDate, day, departHour]
+KPLIB_fleetSaved = [];									// Enemy fleet [state, stats], see fleet_manager.sqf
 
 // Add all buildings for saving and kill manager ignore
 _noKillHandler append KPLIB_b_buildings_classes;
@@ -168,7 +176,17 @@ if (!isNil "_saveData") then {
     KPLIB_sectorTowers							= _saveData param [21, []];
     KPLIB_AA_used_positions					= _saveData param [22, []];
     KPLIB_AA_opfor_turret_types				= _saveData param [23, []];
-
+    // 24 was used by the old, removed AI service
+    KPLIB_carrier								= _saveData param [25, []];
+    KPLIB_svcSuspended							= _saveData param [26, false];
+    KPLIB_fleetSaved							= _saveData param [27, []];
+	
+	
+	
+	
+	
+	
+	 
     stats_ammo_produced							= _stats select  0;
     stats_ammo_spent								= _stats select  1;
     stats_blufor_soldiers_killed					= _stats select  2;
@@ -239,12 +257,17 @@ if (!isNil "_saveData") then {
 
     // Collection array for all objects which are loaded
     private _spawnedObjects = [];
+    private _savedStates = [];      // [vehicle, state] of vehicles which keep their damage
+
+    // Drones last: they are loaded with simulation on (see below), so buildings they may stand on have to exist already
+    _objectsToSave = (_objectsToSave select {!([_x select 0] call KPLIB_fnc_isClassUAV)}) + (_objectsToSave select {[_x select 0] call KPLIB_fnc_isClassUAV});
 
     // Spawn all saved objects
     private _object = objNull;
+    private _savedDoors = [];
     {
         // Fetch data of saved object
-		_x params ["_class", "_pos", "_vecDir", "_vecUp", ["_crew", []], ["_cargo", []]];
+		_x params ["_class", "_pos", "_vecDir", "_vecUp", ["_crew", []], ["_cargo", []], ["_elite", false], ["_state", []], ["_doors", []]];
 
         // This will be removed if we reach a 0.96.7 due to more released Arma 3 DLCs until we finish 0.97.0
         if !(((_saveData select 0) select 0) isEqualType 0) then {
@@ -265,7 +288,10 @@ if (!isNil "_saveData") then {
             // Create object without damage handling and simulation
             _object = createVehicle [_class, _pos, [], 0, "CAN_COLLIDE"];
             _object allowdamage false;
-            _object enableSimulation false;
+            // Not for drones: disabling the simulation while the crew is created breaks their turret searchlight for good
+            if (!unitIsUAV _object) then {
+                _object enableSimulation false;
+            };
 
             // Add object to spawned objects collection
             _spawnedObjects pushBack _object;
@@ -274,6 +300,12 @@ if (!isNil "_saveData") then {
             _object setPosWorld _pos;
             _object setVectorDirAndUp [_vecDir, _vecUp];
 
+            // Elite UGV: has to be set before the crew is created
+            if (_elite) then {
+                _object setVariable ["KPLIB_eliteUgv", true, true];
+                _object setObjectTextureGlobal [2, "res\turret_elite_co.paa"];
+            };
+
             // Process KP object init
             [_object] call KPLIB_fnc_addObjectInit;
 
@@ -281,6 +313,9 @@ if (!isNil "_saveData") then {
             if !((toLower _class) in _noKillHandler) then {
                 _object addMPEventHandler ["MPKilled", {_this spawn kill_manager}];
             };
+
+            // Doors of sheds and hangars
+            if !(_doors isEqualTo []) then {_savedDoors pushBack [_object, _doors]};
 
             // Set enemy vehicle as captured
             if ((toLower _class) in KPLIB_o_allVeh_classes) then {
@@ -319,6 +354,12 @@ if (!isNil "_saveData") then {
 				} count (_backpacks select 0);
             };
 
+            // Fuel and ammo have to be set before there is a crew, damage follows after the physics are enabled
+            if (KPLIB_engineersActive && {!(_state isEqualTo [])}) then {
+                [_object, _state] call KPLIB_fnc_setVehicleStock;
+                _savedStates pushBack [_object, _state];
+            };
+
 			// Add blufor crew, if it had crew or is a UAV		
 			if (typeName _crew == "ARRAY") then {
 				if ((unitIsUAV _object) || count _crew > 0) then {
@@ -334,6 +375,11 @@ if (!isNil "_saveData") then {
         _x setdamage 0;
         _x allowdamage true;
     } forEach _spawnedObjects;
+    {
+        _x params ["_veh", "_state"];
+        [_veh, _state select 0, _state select 1] call KPLIB_fnc_setVehicleDamage;
+    } forEach _savedStates;
+    {_x call KPLIB_fnc_shelterDoors} forEach _savedDoors;
     ["Saved buildings and vehicles placed", "SAVE"] call KPLIB_fnc_log;
 
     // Spawn all saved mines
@@ -442,6 +488,7 @@ publicVariable "stats_civilian_vehicles_seized";
 publicVariable "stats_ieds_detonated";
 publicVariable "blufor_sectors";
 publicVariable "GRLIB_all_fobs";
+if (hasInterface) then {[] call KPLIB_fnc_tintFobHouses};   // Tinter Furniture: keep FOBs free
 publicVariable "KPLIB_sectorsUnderAttack";
 publicVariable "KP_liberation_clearances";
 
@@ -475,32 +522,7 @@ if ((_lockedVehCount < (count sectors_military)) && (_lockedVehCount < (count el
     ["Additional military sectors or unlockable vehicles detected and assigned", "SAVE"] call KPLIB_fnc_log;
 };
 
-// If any AA turrets have been saved, spawn them now
-if (count KPLIB_AA_used_positions > 0) then {
-	private ["_vehicle", "_spawn_marker", "_group", "_groupVehicles"];
-	KPLIB_AA_opfor_turrets = [];
-	diag_log formatText ["%1%2%3%4%5", time, "s  (save_manager) AA turret types: ", KPLIB_AA_opfor_turret_types, ", KPLIB_AA_used_positions: ", KPLIB_AA_used_positions];
-	{		
-		_spawn_marker = _x;
-		_turret = KPLIB_AA_opfor_turret_types # _forEachIndex;
-		diag_log formatText ["%1%2%3%4%5", time, "s  (save_manager) spawning AA turret: ", _turret, ", at spawn marker: ", _spawn_marker];
-		if (typeName _turret == "ARRAY") then {
-			_group = createGroup [GRLIB_side_enemy, true];
-			_groupVehicles = [];
-			{
-				_vehicle = [markerpos _spawn_marker, _x] call KPLIB_fnc_spawnVehicle;
-				_groupVehicles pushBack _vehicle;
-				[_vehicle] joinSilent _group;
-			} forEach _turret;
-			KPLIB_AA_opfor_turrets pushBack _groupVehicles;
-			_group setBehaviour "AWARE";
-		} else {
-			_vehicle = [markerpos _spawn_marker, _turret] call KPLIB_fnc_spawnVehicle;
-			KPLIB_AA_opfor_turrets pushBack _vehicle;
-			_vehicle setBehaviour "AWARE";
-		};
-	} forEach KPLIB_AA_used_positions;
-};
+// AA sites from the save are rebuilt by scripts\server\ai\AA_turret_manager.sqf (with data link setup)
 
 publicVariable "GRLIB_vehicle_to_military_base_links";
 publicVariable "GRLIB_permissions";

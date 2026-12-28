@@ -317,6 +317,24 @@ _player addAction [
     "
 ];
 
+// Service Overview of the engineers (parameter "AI Service Module")
+_player addAction [
+    ["<t color='#FF8000'>", localize "STR_SERVICE_ACTION", "</t>"] joinString "",
+    "scripts\client\commander\open_engineers.sqf",
+    nil,
+    -835,
+    false,
+    true,
+    "",
+    "
+        missionNamespace getVariable ['KPLIB_engineersActive', false]
+        && {isNull (objectParent _originalTarget)}
+        && {alive _originalTarget}
+        && {_originalTarget getVariable ['KPLIB_fobDist', 99999] < (GRLIB_fob_range * 0.8)}
+        && {build_confirmed isEqualTo 0}
+    "
+];
+
 // Permissions
 _player addAction [
     ["<t color='#FF8000'>", localize "STR_COMMANDER_ACTION", "</t><img size='2' image='\a3\Ui_F_Curator\Data\Displays\RscDisplayCurator\modeGroups_ca.paa'/>"] joinString "",

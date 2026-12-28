@@ -9856,7 +9856,7 @@ class Mission
 		class Item467
 		{
 			dataType="Marker";
-			position[]={27485.346,0,5311.1333};
+			position[]={32925.3677,0,905.8906};
 			name="huronmarker";
 			text="Spartan 01";
 			type="b_air";
@@ -10581,7 +10581,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27449.313,0,5497.0952};
+				position[]={32889.3347,0,1091.8525};
 				angles[]={0,3.1415927,0};
 			};
 			side="Empty";
@@ -10621,7 +10621,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27466.58,23.518648,5408.188};
+				position[]={32906.6017,23.518648,1002.9453};
 			};
 			side="Empty";
 			class Attributes
@@ -10660,7 +10660,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27476.613,23.528444,5445.1978};
+				position[]={32916.6347,23.528444,1039.9551};
 			};
 			side="Empty";
 			flags=4;
@@ -10699,7 +10699,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27483.92,23.542109,5341.9409};
+				position[]={32923.9417,23.542109,936.6982};
 			};
 			side="Empty";
 			flags=4;
@@ -10738,7 +10738,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27476.418,23.528444,5481.1841};
+				position[]={32916.4397,23.528444,1075.9414};
 			};
 			side="Empty";
 			flags=4;
@@ -10777,7 +10777,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27476.391,23.538576,5532.3096};
+				position[]={32916.4127,23.538576,1127.0669};
 			};
 			side="Empty";
 			flags=4;
@@ -10816,7 +10816,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27415.729,23.539343,5349.5513};
+				position[]={32855.7507,23.539343,944.3086};
 			};
 			side="Empty";
 			flags=4;
@@ -10854,7 +10854,7 @@ class Mission
 		class Item506
 		{
 			dataType="Marker";
-			position[]={27435.021,0,5463.521};
+			position[]={32875.0427,0,1058.2783};
 			name="startbase_marker";
 			text="Operation Base";
 			type="mil_start";
@@ -10888,7 +10888,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27482.145,24.218649,5375.0635};
+				position[]={32922.1667,24.218649,969.8208};
 				angles[]={0,1.571093,0};
 			};
 			side="Empty";
@@ -10917,7 +10917,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27480.521,27.495453,5376.5474};
+				position[]={32920.5427,27.495453,971.3047};
 				angles[]={0,3.1415927,0};
 			};
 			side="Empty";
@@ -10934,7 +10934,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27480.379,27.495453,5378.5591};
+				position[]={32920.4007,27.495453,973.3164};
 				angles[]={0,3.7524579,0};
 			};
 			side="Empty";
@@ -10950,7 +10950,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27435.506,0,5296.2451};
+				position[]={32875.5277,0,891.0024};
 				angles[]={0,3.1415927,0};
 			};
 			side="Empty";
@@ -10967,7 +10967,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27445.506,0,5296.2451};
+				position[]={32885.5277,0,891.0024};
 				angles[]={0,3.1415927,0};
 			};
 			side="Empty";
@@ -10984,7 +10984,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27455.506,0,5296.2451};
+				position[]={32895.5277,0,891.0024};
 				angles[]={0,3.1415927,0};
 			};
 			side="Empty";
@@ -11001,7 +11001,7 @@ class Mission
 			dataType="Object";
 			class PositionInfo
 			{
-				position[]={27465.506,0,5296.2451};
+				position[]={32905.5277,0,891.0024};
 				angles[]={0,3.1415927,0};
 			};
 			side="Empty";

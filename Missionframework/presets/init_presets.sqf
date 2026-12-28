@@ -171,6 +171,16 @@ light_vehicles                              = light_vehicles                    
 heavy_vehicles                              = heavy_vehicles                            select {[( _x select 0)] call KPLIB_fnc_checkClass};
 air_vehicles                                = air_vehicles                              select {[( _x select 0)] call KPLIB_fnc_checkClass};
 static_vehicles                             = static_vehicles                           select {[( _x select 0)] call KPLIB_fnc_checkClass};
+// Shelters for UGVs, tanks and big drones in every preset: with closed doors the drones of the enemy fleet hardly see what is inside
+KPLIB_shelters = [
+    ["Land_SM_01_shed_F",250,0,0],                                       // Industrial shed
+    ["Land_Airport_01_hangar_F",400,0,0]                                 // Airport hangar, big doors: KPLIB_fnc_addActionsHangar
+];
+KPLIB_shelters                              = KPLIB_shelters                            select {[( _x select 0)] call KPLIB_fnc_checkClass};
+// In the build menu under Logistics, behind the hangar slot (they cost something). Everywhere else they count as buildings, see below
+private _slot = (support_vehicles findIf {(_x select 0) isEqualTo KP_liberation_plane_slot_building}) + 1;
+support_vehicles = (support_vehicles select [0, _slot]) + KPLIB_shelters + (support_vehicles select [_slot, count support_vehicles]);
+
 buildings                                   = buildings                                 select {[( _x select 0)] call KPLIB_fnc_checkClass};
 support_vehicles                            = support_vehicles                          select {[( _x select 0)] call KPLIB_fnc_checkClass};
 blufor_squad_inf_light                      = blufor_squad_inf_light                    select {[_x] call KPLIB_fnc_checkClass};
@@ -215,6 +225,10 @@ KPLIB_b_air_classes                         = air_vehicles                      
 KPLIB_b_static_classes                      = static_vehicles                           apply {toLower (_x select 0)};
 KPLIB_b_buildings_classes                   = buildings                                 apply {toLower (_x select 0)};
 KPLIB_b_support_classes                     = support_vehicles                          apply {toLower (_x select 0)};
+{
+    KPLIB_b_support_classes = KPLIB_b_support_classes - [toLower (_x select 0)];
+    KPLIB_b_buildings_classes pushBackUnique toLower (_x select 0);
+} forEach KPLIB_shelters;
 KPLIB_transport_classes                     = KPLIB_transportConfigs                    apply {toLower (_x select 0)};
 
 KPLIB_b_infantry_classes append (blufor_squad_inf_light + blufor_squad_inf + blufor_squad_at + blufor_squad_aa + blufor_squad_recon + blufor_squad_para);

@@ -38,7 +38,8 @@ params [
     "_stats_supplies_produced",
     "_stats_supplies_spent",
     "_stats_vehicles_recycled",
-    "_stats_rabbits_killed"
+    "_stats_rabbits_killed",
+    ["_fleet", [0, [0, 0, 0, 0, 0]]]
 ];
 
 // Some preparations
@@ -145,7 +146,20 @@ if (dialog) then {sleep 3};
 [696, format [localize "STR_STATS_RABBITS", _stats_rabbits_killed], true] call _addReportLine;
 [] call _cleanPage;
 
-// Eighth page
+// Fleet page, only if there was an enemy fleet
+_fleet params ["_fleet_state", "_fleet_stats"];
+_fleet_stats params ["_fleet_shells", "_fleet_missiles", "_fleet_drones", "_fleet_sunk", "_fleet_total"];
+if (_fleet_total > 0) then {
+    [691, localize (["STR_STATS_FLEET_SURVIVED", "STR_STATS_FLEET_DESTROYED"] select (_fleet_state isEqualTo 2))] call _addReportLine;
+    [692, format [localize "STR_STATS_FLEET_SUNK", _fleet_sunk, _fleet_total]] call _addReportLine;
+    [693, format [localize "STR_STATS_FLEET_DRONES", _fleet_drones]] call _addReportLine;
+    [694, format [localize "STR_STATS_FLEET_SHELLS", _fleet_shells]] call _addReportLine;
+    [695, format [localize "STR_STATS_FLEET_MISSILES", _fleet_missiles]] call _addReportLine;
+    [696, localize "STR_STATS_FLEET_THANKS", true] call _addReportLine;
+    [] call _cleanPage;
+};
+
+// Last page
 [693, localize "STR_STATS_END1"] call _addReportLine;
 [694, localize "STR_STATS_END2"] call _addReportLine;
 [696, localize "STR_STATS_END3"] call _addReportLine;

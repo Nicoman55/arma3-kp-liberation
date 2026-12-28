@@ -37,7 +37,9 @@ briefingName = $STR_MISSION_TITLE;
 
 // Path to image which will be displayed when the mission is highlighted on the mission selection screen.
 // Image should be .paa format and in 2:1 aspect ratio – ideally 1024x512 (Arma 3).
-overviewPicture = "res\lib.paa";
+// 2026-12-15: from the addon NIC_LibUI (Chris Liberation Pack). A mission-relative path is not found in the
+// mission list of a dedicated server (#missions) - the mission is not loaded there yet ("Picture res\lib.paa not found").
+overviewPicture = "\NIC_LibUI\lib.paa";
 
 // Text to be displayed below the overviewPicture on the mission selection screen
 overviewText = "www.killahpotatoes.de";
@@ -238,6 +240,13 @@ class CfgRespawnTemplates {
 
 class CfgTaskDescriptions {
     #include "scripts\client\tutorial\CfgTaskDescriptions.hpp"
+};
+
+// CBA settings of the mission (options > addon options > KP Liberation)
+class Extended_PreInit_EventHandlers {
+    class KPLIB_settings {
+        init = "call compile preprocessFileLineNumbers 'scripts\shared\cba_settings.sqf'";
+    };
 };
 
 #include "ui\liberation_interface.hpp"

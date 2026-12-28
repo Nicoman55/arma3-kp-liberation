@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.97.0 - Nicoman fork, Altis (2026-12-28)
+Based on branch `v96.7a.1`. Built and tested with Arma 3 2.22, CBA 3.20 and ACE 3.21. Saves of 0.96.7a still load. The full log with file names is in [CHANGES_NIC.md](CHANGES_NIC.md).
+
+**New**
+* Added: Enemy fleet. 12 in-game hours after the carrier has left, enemy warships arrive and patrol around the island. Number and type depend on the difficulty. Needs the mods HAFM NAVY, NIC HAFM Fleet and NIC HAFM Fleet Patch, without them the mission runs as before.
+* Added: Parameter "Enemy Fleet needs to be completely destroyed" as an additional victory condition, own page in the closing credits.
+* Added: Parameter "Carrier leaves the operations area". The USS Freedom gives a warning 24 hours before, counts down and sails away. Fixed day, random or by difficulty.
+* Added: AI Service Module. Engineers at the FOBs repair, refuel and rearm vehicles for resources. Vehicles keep damage, fuel and ammo in the save.
+* Added: Service Overview menu with priorities, exclusions and costs per vehicle.
+* Added: Elite UGV Enhanced with better gunner skills and its own turret texture.
+* Added: Two shelters (industrial shed, airport hangar with working doors) in the build menu.
+* Added: Campaign time in the player menu.
+* Added: Explanation below every mission parameter.
+* Added: Category "KP Liberation" in the CBA addon options.
+
+**Changed**
+* Tweaked: Logistic Overview reworked: titles, tooltips, clear reasons for problems, route line, help page.
+* Tweaked: AA sites restored correctly from the save, with data link and radar, scaled by readiness.
+* Tweaked: Random enemy attacks at the highest aggressivity also with one player.
+* Tweaked: Free fall starts at 50 m instead of 100 m, so bailing out low is possible.
+* Tweaked: No Tinter furniture inside of FOBs, in build previews and in placed buildings (works with the original mod).
+
+**Fixed**
+* Fixed: Empty arsenal and naked players with CBA 3.18 and newer.
+* Fixed: ACE arsenal loadouts were not applied by "Take loadout" and on respawn.
+* Fixed: AI squad members were doubled or missing after loading a save.
+* Fixed: Huron and small helicopters could start damaged.
+* Fixed: Searchlights of saved UGVs did not work.
+* Fixed: A FOB could stay marked as under attack, so nobody could respawn there.
+* Fixed: Kills by ACE damage could be credited to the wrong player, bled out prisoners cost reputation.
+* Fixed: "Server save interval" had no effect.
+* Fixed: Preset `gm_west_win.sqf` did not compile, civilian patrols threw a script error.
+
 ## 0.96.7a (2020-09-12)
 * Added: Contact DLC static weapon backpacks to default blacklist.
 * Added: Czech translation. Thanks to [MJVEVERUSKA](https://github.com/MJVEVERUSKA)

@@ -12,16 +12,32 @@ if !(_savedHuron isEqualTo []) then {
 while {true} do {
     // Spawn new huron if not loaded or destroyed
     if !(alive huron) then {
-        huron = huron_typename createVehicle [(getposATL huronspawn) select 0, (getposATL huronspawn) select 1, ((getposATL huronspawn) select 2) + 0.2];
+        // Spawn point: carrier deck, or the FOB nearest to the carrier once it has departed
+        private _spawnPos = getPosATL huronspawn;
+        private _spawnDir = getDir huronspawn;
+        if (missionNamespace getVariable ["KPLIB_carrierDeparted", false]) then {
+            waitUntil {sleep 5; !(GRLIB_all_fobs isEqualTo [])};
+            private _fob = [getPosATL huronspawn] call KPLIB_fnc_getNearestFob;
+            _spawnPos = _fob findEmptyPosition [25, 150, huron_typename];
+            if (_spawnPos isEqualTo []) then {_spawnPos = _fob getPos [40, random 360]};
+            _spawnPos set [2, 0];
+            _spawnDir = random 360;
+        };
+        huron = huron_typename createVehicle [_spawnPos select 0, _spawnPos select 1, (_spawnPos select 2) + 0.2];
         huron enableSimulationGlobal false;
         huron allowdamage false;
-        huron setDir (getDir huronspawn);
-        huron setPosATL (getposATL huronspawn);
+        huron setDir _spawnDir;
+        huron setPosATL _spawnPos;
         huron setDamage 0;
         sleep 0.5;
         huron enableSimulationGlobal true;
-        huron setDamage 0;
-        huron allowdamage true;
+        // Stay invulnerable until settled on the deck, the touchdown damaged engine and tank
+        [{
+            params ["_veh"];
+            if (!alive _veh) exitWith {};
+            _veh setDamage 0;
+            [_veh, true] remoteExecCall ["allowDamage", _veh];
+        }, [huron], 10] call CBA_fnc_waitAndExecute;
         [huron] call KPLIB_fnc_addObjectInit;
     };
     [huron] call KPLIB_fnc_clearCargo;

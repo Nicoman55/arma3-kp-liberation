@@ -32,12 +32,25 @@ ied_manager = compileFinal preprocessFileLineNumbers "scripts\server\sector\ied_
 manage_one_sector = compileFinal preprocessFileLineNumbers "scripts\server\sector\manage_one_sector.sqf";
 wait_to_spawn_sector = compileFinal preprocessFileLineNumbers "scripts\server\sector\wait_to_spawn_sector.sqf";
 
+// Elite UGV: the 'Refresh AI' action of the UGV Enhanced mod replaces the crew, so the new gunner needs his skills again
+if (!isNil "CBA_fnc_addClassEventHandler") then {
+    ["B_UAV_AI", "init", {
+        _this spawn {
+            params ["_unit"];
+            sleep 1;
+            [objectParent _unit] call KPLIB_fnc_eliteGunner;
+        };
+    }] call CBA_fnc_addClassEventHandler;
+};
+
 // Globals
 active_sectors = []; publicVariable "active_sectors";
 
 execVM "scripts\server\base\startgame.sqf";
 execVM "scripts\server\base\huron_manager.sqf";
 execVM "scripts\server\base\startvehicle_spawn.sqf";
+execVM "scripts\server\base\carrier_manager.sqf";                         // optional carrier departure (param CarrierDeparture)
+execVM "scripts\server\base\fleet_manager.sqf";                           // enemy fleet (mod NIC HAFM Fleet), param VictoryFleet
 [] call KPLIB_fnc_createSuppModules;
 execVM "scripts\server\battlegroup\counter_battlegroup.sqf";
 execVM "scripts\server\battlegroup\random_battlegroups.sqf";
@@ -58,6 +71,7 @@ execVM "scripts\server\patrols\civilian_patrols.sqf";
 execVM "scripts\server\patrols\manage_patrols.sqf";
 execVM "scripts\server\patrols\reinforcements_resetter.sqf";
 if (KP_liberation_ailogistics) then {execVM "scripts\server\resources\manage_logistics.sqf";};
+execVM "scripts\server\resources\manage_engineers.sqf";                  // parameter "AI Service Module"
 execVM "scripts\server\resources\manage_resources.sqf";
 execVM "scripts\server\resources\recalculate_resources.sqf";
 execVM "scripts\server\resources\recalculate_timer.sqf";

@@ -1,9 +1,10 @@
 /*
-    File: fn_getNearestFob.sqf
-    Author: KP Liberation Dev Team - https://github.com/KillahPotatoes
-    Date: 2019-12-03
-    Last Update: 2019-12-05
-    License: MIT License - http://www.opensource.org/licenses/MIT
+    File:			fn_getNearestFob.sqf
+	Function: 		KPLIB_fnc_getNearestFob
+    Author:			KP Liberation Dev Team - https://github.com/KillahPotatoes
+    Date:			2019-12-03
+    Last Update:	2022-05-22
+    License:		MIT License - http://www.opensource.org/licenses/MIT
 
     Description:
         Gets the nearest FOB position to given position.
@@ -19,10 +20,17 @@ params [
     ["_pos", getPos player, [[]], [2, 3]]
 ];
 
-if !(GRLIB_all_fobs isEqualTo []) then {
-    private _fobs = GRLIB_all_fobs apply {[_pos distance2d _x, _x]};
-    _fobs sort true;
-    (_fobs select 0) select 1
-} else {
-    []
-};
+// if !(GRLIB_all_fobs isEqualTo []) then {
+    // private _fobs = GRLIB_all_fobs apply {[_pos distance2d _x, _x]};
+    // _fobs sort true;
+    // (_fobs select 0) select 1
+// } else {
+    // []
+// };
+
+if (GRLIB_all_fobs isEqualTo []) exitWith {[]};
+
+private _fobs = GRLIB_all_fobs apply {[_pos distance2d _x, _x]};
+_fobs sort true;
+
+(_fobs select 0) select 1

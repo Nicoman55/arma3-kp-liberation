@@ -17,7 +17,7 @@ while {GRLIB_csat_aggressivity > 0.9 && GRLIB_endgame == 0} do {
     };
 
     if (
-        (count (allPlayers - entities "HeadlessClient_F") >= (6 / GRLIB_csat_aggressivity))
+        (count (allPlayers - entities "HeadlessClient_F") >= floor (6 / GRLIB_csat_aggressivity))    // Normal: 6 players, Strong: 3, Extreme: 1
         && {combat_readiness >= (60 - (5 * GRLIB_csat_aggressivity))}
         && {[] call KPLIB_fnc_getOpforCap < GRLIB_battlegroup_cap}
         && {diag_fps > 15.0}

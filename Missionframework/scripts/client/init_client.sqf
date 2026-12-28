@@ -45,6 +45,11 @@ execVM "scripts\client\actions\unflip_manager.sqf";
 execVM "scripts\client\ammoboxes\ammobox_action_manager.sqf";
 execVM "scripts\client\build\build_overlay.sqf";
 execVM "scripts\client\build\do_build.sqf";
+[] spawn {                                                                  // Tinter Furniture: keep FOBs free (see KPLIB_fnc_tintFobHouses)
+    waitUntil {sleep 1; !isNil "GRLIB_all_fobs"};
+    [] call KPLIB_fnc_tintFobHouses;
+    "GRLIB_all_fobs" addPublicVariableEventHandler {[] call KPLIB_fnc_tintFobHouses};
+};
 execVM "scripts\client\commander\enforce_whitelist.sqf";
 if (KP_liberation_mapmarkers) then {execVM "scripts\client\markers\empty_vehicles_marker.sqf";};
 execVM "scripts\client\markers\fob_markers.sqf";
@@ -78,6 +83,20 @@ player addEventHandler ["HandleRating", {if ((_this select 1) < 0) then {0};}];
 if (!GRLIB_fatigue) then {
     player enableStamina false;
     player addEventHandler ["Respawn", {player enableStamina false;}];
+};
+
+// Parachute can be opened after leaving an aircraft above 50 m (engine default 100 m)
+player setUnitFreefallHeight 50;
+player addEventHandler ["Respawn", {(_this select 0) setUnitFreefallHeight 50;}];
+
+// parameter "AI Service Module": no full repair by ACE, partial repairs and changing wheels stay possible
+[] spawn {
+    waitUntil {sleep 1; !isNil "KPLIB_engineersActive"};
+    if (!KPLIB_engineersActive || {!KP_liberation_ace}) exitWith {};
+    ace_repair_fullRepairLocation = 4;
+    ["CBA_SettingChanged", {
+        if ((toLower (_this select 0)) isEqualTo "ace_repair_fullrepairlocation") then {ace_repair_fullRepairLocation = 4;};
+    }] call CBA_fnc_addEventHandler;
 };
 
 // Reduce aim precision coefficient, if selected in parameter

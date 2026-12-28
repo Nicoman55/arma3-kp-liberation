@@ -17,9 +17,6 @@ if ( GRLIB_blufor_defenders ) then {
 
 sleep 60;
 
-KPLIB_sectorsUnderAttack pushBack _thispos;
-publicVariable "KPLIB_sectorsUnderAttack";
-
 _ownership = [ _thispos ] call KPLIB_fnc_getSectorOwnership;
 if ( _ownership == GRLIB_side_friendly ) exitWith {
     if ( GRLIB_blufor_defenders ) then {
@@ -28,6 +25,10 @@ if ( _ownership == GRLIB_side_friendly ) exitWith {
         } foreach units _grp;
     };
 };
+
+// Only after the check above: its exit never removed the FOB from the list again, so the respawn stayed blocked
+KPLIB_sectorsUnderAttack pushBack _thispos;
+publicVariable "KPLIB_sectorsUnderAttack";
 
 [_thispos, 1] remoteExec ["remote_call_fob"];
 _attacktime = GRLIB_vulnerability_timer;
@@ -49,6 +50,7 @@ if ( GRLIB_endgame == 0 ) then {
         sleep 3;
         GRLIB_all_fobs = GRLIB_all_fobs - [_thispos];
         publicVariable "GRLIB_all_fobs";
+        if (hasInterface) then {[] call KPLIB_fnc_tintFobHouses};   // Tinter Furniture: keep FOBs free
         reset_battlegroups_ai = true;
         [_thispos] call KPLIB_fnc_destroyFob;
         [] spawn KPLIB_fnc_doSave;

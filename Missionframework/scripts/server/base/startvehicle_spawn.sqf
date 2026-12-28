@@ -23,6 +23,10 @@
 waitUntil {!isNil "save_is_loaded"};
 waitUntil {save_is_loaded};
 
+// Carrier already gone (saved campaign) -> no deck vehicles
+waitUntil {!isNil "KPLIB_carrierDeparted"};
+if (KPLIB_carrierDeparted) exitWith {};
+
 private _placeholder = objNull;
 private _spawnPos = [];
 private _veh = objNull;
@@ -40,8 +44,13 @@ private _veh = objNull;
         [_veh] call KPLIB_fnc_clearCargo;
         sleep 0.5;
         _veh enableSimulationGlobal true;
-        _veh setDamage 0;
-        _veh allowDamage true;
+        // Stay invulnerable until settled on the deck, the touchdown damaged engine and tank
+        [{
+            params ["_veh"];
+            if (!alive _veh) exitWith {};
+            _veh setDamage 0;
+            [_veh, true] remoteExecCall ["allowDamage", _veh];
+        }, [_veh], 10] call CBA_fnc_waitAndExecute;
         _veh setVariable ["KP_liberation_preplaced", true, true];
         [_veh] call KPLIB_fnc_addObjectInit;
     };

@@ -65,6 +65,7 @@ while {dialog && alive player && (dobuild == 0 || buildtype == 1)} do {
                     case KP_liberation_plane_slot_building: {_entrytext = localize "STR_PLANE_SLOT";};
                     default {};
                 };
+                if ("elite" isEqualTo (_x param [4, ""])) then {_entrytext = localize "STR_ELITE_UGV";};
 
                 ((findDisplay 5501) displayCtrl (110)) lnbAddRow [ _entrytext, format [ "%1" ,_x select 1], format [ "%1" ,_x select 2], format [ "%1" ,_x select 3]];
 

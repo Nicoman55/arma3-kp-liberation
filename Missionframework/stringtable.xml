@@ -3764,9 +3764,262 @@
             <Korean>재투입차량에 '무기고' 설치</Korean>
             <Czech>Mobilní arzenál</Czech>
         </Key>
+        <Key ID="STR_PARAMINFO_LOADSAVEPARAMS">
+            <Original>      - LOAD: uses the saved values and ignores changes below. SAVE: stores your changes.</Original>
+            <German>      - LOAD: nimmt gespeicherte Werte, ignoriert Änderungen unten. SAVE: speichert sie.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_UNITCAP">
+            <Original>      - Scales sector garrisons, patrols, enemy attacks and your own AI limit. Costs FPS.</Original>
+            <German>      - Skaliert Garnisonen, Patrouillen, Feindangriffe und dein KI-Limit. Kostet FPS.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_DIFFICULTY">
+            <Original>      - More enemy vehicles, patrols, AA sites and IEDs. Does not change how well the AI aims.</Original>
+            <German>      - Mehr Feindfahrzeuge, Patrouillen, Flugabwehr und IEDs. Ändert nicht das Zielen der KI.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_AGGRESSIVITY">
+            <Original>      - Number and size of enemy attacks. Random ones: Normal from 6 players, Strong 3, Extreme 1.</Original>
+            <German>      - Anzahl und Größe der Feindangriffe. Zufällige: Normal ab 6 Spielern, Stark 3, Extrem 1.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_ADAPTTOPLAYERCOUNT">
+            <Original>      - Alone about 55 percent of the enemies, 5 more per player. Disabled: always 100 percent.</Original>
+            <German>      - Allein etwa 55 Prozent der Feinde, 5 mehr pro Spieler. Deaktiviert: immer 100 Prozent.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_CIVILIANS">
+            <Original>      - Number of civilians and civilian cars. More life, but also more accidents.</Original>
+            <German>      - Anzahl der Zivilisten und Zivilautos. Mehr Leben, aber auch mehr Unfälle.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_FIRSTFOB">
+            <Original>      - Yes: a first FOB is already built. No: you bring the FOB kit ashore and build it.</Original>
+            <German>      - Ja: Die erste FOB steht schon. Nein: Du bringst das FOB-Paket an Land und baust sie.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_FIRSTFOBVEHICLE">
+            <Original>      - How the first FOB kit is provided: a container to airlift, or a truck.</Original>
+            <German>      - Form des ersten FOB-Pakets: Container für den Lufttransport oder Lkw.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_MAXIMUMFOBS">
+            <Original>      - How many FOBs you can have at the same time.</Original>
+            <German>      - Wie viele FOBs du gleichzeitig haben kannst.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_MAXSQUADSIZE">
+            <Original>      - You can recruit AI until your squad has this many members. You count too.</Original>
+            <German>      - Du kannst KI anwerben, bis dein Squad so viele Mitglieder hat. Du zählst mit.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_BLUFORDEFENDERS">
+            <Original>      - A friendly AI squad appears to help when one of your sectors or FOBs is attacked.</Original>
+            <German>      - Ein KI-Trupp erscheint zur Hilfe, wenn ein Sektor oder eine FOB angegriffen wird.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_AUTODANGER">
+            <Original>      - Enabled: your AI goes into combat mode by itself. Disabled: it follows orders better.</Original>
+            <German>      - Aktiviert: Deine KI wechselt selbst in den Kampfmodus. Deaktiviert: Sie folgt besser.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_DAYDURATION">
+            <Original>      - Real hours for one in-game day. 24 = real time.</Original>
+            <German>      - Echte Stunden für einen Tag im Spiel. 24 = Echtzeit.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_SHORTERNIGHTS">
+            <Original>      - Time runs four times faster between 20:00 and 04:00.</Original>
+            <German>      - Zwischen 20:00 und 04:00 Uhr läuft die Zeit viermal so schnell.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_WEATHER">
+            <Original>      - Cloud cover, changes about every hour. Random: anything up to storm and rain.</Original>
+            <German>      - Bewölkung, wechselt etwa stündlich. Zufällig: alles bis Sturm und Regen.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_VANILLAFOG">
+            <Original>      - Enabled: Arma decides when there is fog. Disabled: fog is always removed.</Original>
+            <German>      - Aktiviert: Arma entscheidet über Nebel. Deaktiviert: Nebel wird immer entfernt.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_RESOURCESMULTIPLIER">
+            <Original>      - More crates in sectors, faster production and a higher limit for your own troops.</Original>
+            <German>      - Mehr Kisten in Sektoren, schnellere Produktion und höheres Limit eigener Truppen.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_ARSENALTYPE">
+            <Original>      - Which arsenal opens. Without the ACE mod it is always the BI arsenal.</Original>
+            <German>      - Welches Arsenal sich öffnet. Ohne die Mod ACE immer das BI-Arsenal.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_DIRECTARSENAL">
+            <Original>      - Enabled: the arsenal opens at once. Disabled: the loadout selection opens first.</Original>
+            <German>      - Aktiviert: Arsenal öffnet sofort. Deaktiviert: Zuerst kommt die Loadout-Auswahl.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_PLAYERMENU">
+            <Original>      - Menu for your personal settings such as view distance.</Original>
+            <German>      - Menü für deine persönlichen Einstellungen, zum Beispiel die Sichtweite.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_VICTORYCONDITION">
+            <Original>      - What you have to capture to win the campaign.</Original>
+            <German>      - Was du erobern musst, um die Kampagne zu gewinnen.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_REVIVEMODE">
+            <Original>      - Enabled: badly hit players fall unconscious and can be revived.</Original>
+            <German>      - Aktiviert: Schwer getroffene Spieler werden bewusstlos und können gerettet werden.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_REVIVEDURATION">
+            <Original>      - Seconds it takes to revive someone.</Original>
+            <German>      - Sekunden, die eine Wiederbelebung dauert.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_REVIVEREQUIREDTRAIT">
+            <Original>      - Who can revive: everyone, or only medics.</Original>
+            <German>      - Wer wiederbeleben kann: alle oder nur Sanitäter.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_REVIVEMEDICSPEEDMULTIPLIER">
+            <Original>      - How much faster a medic revives than others.</Original>
+            <German>      - Wie viel schneller ein Sanitäter wiederbelebt als andere.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_REVIVEREQUIREDITEMS">
+            <Original>      - What the helper must carry to revive someone.</Original>
+            <German>      - Was der Helfer zum Wiederbeleben dabeihaben muss.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_UNCONSCIOUSSTATEMODE">
+            <Original>      - How easily a hit kills at once: Basic the least, Realistic the most.</Original>
+            <German>      - Wie leicht ein Treffer sofort tötet: Einfach am wenigsten, Realistisch am meisten.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_REVIVEBLEEDOUTDURATION">
+            <Original>      - Seconds until an unconscious player dies without help.</Original>
+            <German>      - Sekunden, bis ein bewusstloser Spieler ohne Hilfe stirbt.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_REVIVEFORCERESPAWNDURATION">
+            <Original>      - Seconds you have to hold the key to give up and respawn.</Original>
+            <German>      - Sekunden, die du die Taste zum Aufgeben und Respawnen halten musst.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_FATIGUE">
+            <Original>      - Enabled: running and heavy gear tire you out. Disabled: unlimited stamina.</Original>
+            <German>      - Aktiviert: Laufen und schweres Gepäck ermüden. Deaktiviert: unbegrenzte Ausdauer.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_WEAPONSWAY">
+            <Original>      - Enabled: normal weapon sway. Disabled: only a tenth of it.</Original>
+            <German>      - Aktiviert: normales Schwanken der Waffe. Deaktiviert: nur ein Zehntel davon.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_ARSENALUSEPRESET">
+            <Original>      - Use preset: only gear the mission config allows. No restrictions: everything.</Original>
+            <German>      - Preset: nur Ausrüstung laut Missionskonfiguration. Ohne Einschränkung: alles.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_MAPMARKERS">
+            <Original>      - Shows friends, empty vehicles and the Huron on the map.</Original>
+            <German>      - Zeigt Mitspieler, leere Fahrzeuge und die Huron auf der Karte.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_MOBILERESPAWN">
+            <Original>      - Respawn at respawn trucks and at the Huron while they stand still on land.</Original>
+            <German>      - Respawn an Respawn-Lkw und an der Huron, solange sie an Land stillstehen.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_RESPAWNCOOLDOWN">
+            <Original>      - Waiting time after a mobile respawn before you can use one again.</Original>
+            <German>      - Wartezeit nach einem mobilen Respawn, bis er wieder möglich ist.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_MOBILEARSENAL">
+            <Original>      - Build an arsenal box and use the arsenal wherever you take it.</Original>
+            <German>      - Baue eine Arsenal-Kiste und nutze das Arsenal überall, wo du sie hinbringst.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_ATTACKEDSECTORRESPAWN">
+            <Original>      - Disabled: no respawn at a FOB under attack. Respawn trucks and Huron still work.</Original>
+            <German>      - Deaktiviert: kein Respawn an angegriffener FOB. Respawn-Lkw und Huron gehen weiter.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_AILOGISTICS">
+            <Original>      - AI trucks carry resources between FOBs and factories. Needs a captured factory.</Original>
+            <German>      - KI-Lkw fahren Ressourcen zwischen FOBs und Fabriken. Braucht eine eroberte Fabrik.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_AISERVICE">
+            <Original>      - Vehicles keep damage, ammo and fuel. AI engineers at FOBs service them for resources.</Original>
+            <German>      - Fahrzeuge behalten Schaden, Munition, Treibstoff. KI-Pioniere warten sie an FOBs.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_AISERVICE2">
+            <Original>      - Disabled: no engineers, every server restart makes all vehicles as good as new.</Original>
+            <German>      - Deaktiviert: keine Pioniere, jeder Serverneustart macht alle Fahrzeuge wieder neu.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_CARRIERDEPARTURE">
+            <Original>      - The USS Freedom leaves after this many in-game days, the enemy fleet comes 12 h later.</Original>
+            <English>      - The USS Freedom leaves after this many in-game days, the enemy fleet comes 12 h later.</English>
+            <German>      - Die USS Freedom l?uft nach so vielen Spieltagen aus, 12 h sp?ter kommt die feindliche Flotte.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_CR_BUILDING">
+            <Original>      - Damaged: any damage costs reputation. Destroyed: only a collapsed building does.</Original>
+            <German>      - Beschädigt: Jeder Schaden kostet Ansehen. Zerstört: erst ein eingestürztes Gebäude.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_HALOJUMP">
+            <Original>      - Parachute jump from high altitude, starting at a FOB or the carrier.</Original>
+            <German>      - Fallschirmsprung aus großer Höhe, Start an einer FOB oder am Träger.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_CLEARCARGO">
+            <Original>      - Enabled: built vehicles are empty inside, and their cargo is not saved.</Original>
+            <German>      - Aktiviert: Gebaute Fahrzeuge sind innen leer, und ihr Inventar wird nicht gespeichert.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_ALLOWENEMIESINIMMOBILE">
+            <Original>      - Otherwise the crew gets out as soon as the vehicle can no longer drive.</Original>
+            <German>      - Sonst steigt die Besatzung aus, sobald das Fahrzeug nicht mehr fahren kann.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_DELAYDESPAWNMAX">
+            <Original>      - Extra minutes a sector stays active after you leave. Grows the longer you stay.</Original>
+            <German>      - Zusätzliche Minuten, die ein Sektor nach deinem Abzug aktiv bleibt.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_COMMANDERZEUS">
+            <Original>      - The player in the commander slot can use Zeus (key Y).</Original>
+            <German>      - Der Spieler im Kommandanten-Slot kann Zeus benutzen (Taste Y).</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_LIMITEDZEUS">
+            <Original>      - Enabled: Zeus can't create, move or destroy anything. Disabled: full Zeus.</Original>
+            <German>      - Aktiviert: Zeus kann nichts erstellen, bewegen, zerstören. Sonst: volles Zeus.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_ZEUSADDENEMIES">
+            <Original>      - Enabled: Zeus also shows enemy units. Takes away the surprise.</Original>
+            <German>      - Aktiviert: Zeus zeigt auch Feinde. Nimmt die Überraschung.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_HIGHCOMMAND">
+            <Original>      - The commander can give orders to other AI groups (Left Ctrl + Space).</Original>
+            <German>      - Der Kommandant kann anderen KI-Gruppen Befehle geben (Strg links + Leertaste).</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_SUPPMOD">
+            <Original>      - Who can call artillery fire from your own AI guns (menu 0 - 8).</Original>
+            <German>      - Wer Artilleriefeuer eigener KI-Geschütze anfordern kann (Menü 0 - 8).</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_TUTORIAL">
+            <Original>      - Guides the commander through the first steps with tasks.</Original>
+            <German>      - Führt den Kommandanten mit Aufgaben durch die ersten Schritte.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_PERMISSIONS">
+            <Original>      - Limits who may use tanks, aircraft, building and so on. Set in the game.</Original>
+            <German>      - Beschränkt, wer Panzer, Luftfahrzeuge, Bauen usw. nutzen darf. Im Spiel einstellbar.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_CLEANUPVEHICLES">
+            <Original>      - Deletes your empty vehicles that stand away from FOBs for this long.</Original>
+            <German>      - Löscht deine leeren Fahrzeuge, die so lange abseits der FOBs stehen.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_INTRODUCTION">
+            <Original>      - Shows the intro when you join.</Original>
+            <German>      - Zeigt beim Beitritt das Intro.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_DEPLOYMENTCINEMATIC">
+            <Original>      - Short camera flight every time you deploy.</Original>
+            <German>      - Kurze Kamerafahrt bei jedem Einsatz.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_WHITELIST">
+            <Original>      - Only players listed in whitelist.sqf may use the commander slot.</Original>
+            <German>      - Nur Spieler aus der whitelist.sqf dürfen den Kommandanten-Slot nutzen.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_SERVERRESTART">
+            <Original>      - Dedicated server only. Needs the password file userconfig\restart\myPass.hpp.</Original>
+            <German>      - Nur dedizierter Server. Braucht die Passwortdatei userconfig\restart\myPass.hpp.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_SERVERSAVEINTERVAL">
+            <Original>      - Time between automatic saves. It also saves when the last player leaves.</Original>
+            <German>      - Zeit zwischen Autospeicherungen. Gespeichert wird auch, wenn der Letzte geht.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_VEHUNFLIPMETHOD">
+            <Original>      - Original: sets the vehicle upright at once. Vet's: pushes it over, more realistic.</Original>
+            <German>      - Original: stellt das Fahrzeug sofort auf. Vets Methode: kippt es realistischer um.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_WIPESAVE1">
+            <Original>      - Deletes the whole campaign. Works only if the confirmation below is set as well.</Original>
+            <German>      - Löscht die ganze Kampagne. Wirkt nur, wenn die Bestätigung darunter auch gesetzt ist.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_WIPESAVE2">
+            <Original>      - Set both back to No afterwards, or the next start deletes the campaign again.</Original>
+            <German>      - Danach beide auf Nein stellen, sonst löscht der nächste Start die Kampagne wieder.</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_DEBUGOPTIONS">
+            <Original>      - Each one writes extra lines about its topic to the log file (RPT). Normally off.</Original>
+            <German>      - Jede schreibt Zusatzzeilen zu ihrem Thema in die Logdatei (RPT). Normal: aus.</German>
+        </Key>
         <Key ID="STR_PARAMS_ATTACKEDSECTORRESPAWN">
-            <Original>Respawn on attacked sectors</Original>
-            <German>Respawn bei unter Angriff stehenden Sektoren</German>
+            <Original>Respawn on attacked FOBs</Original>
+            <German>Respawn bei unter Angriff stehenden FOBs</German>
         </Key>
 
         <!-- Added or changed in v0.95 -->
@@ -3821,6 +4074,242 @@
             <Portuguese>Centro de desmanche de veículos</Portuguese>
             <Korean>재활용공장</Korean>
             <Czech>Opravárenské Depo</Czech>
+        </Key>
+        <Key ID="STR_CBA_ENGMINIMUM">
+            <Original>Resources minimum limit</Original>
+            <German>Mindestbestand an Ressourcen</German>
+        </Key>
+        <Key ID="STR_CBA_ENGMINIMUM_DESC">
+            <Original>Engineers suspend their service if it would lower supplies, ammo or fuel of the FOB below this value.</Original>
+            <German>Pioniere unterbrechen den Service, wenn Vorr&#228;te, Munition oder Treibstoff der FOB dadurch unter diesen Wert fallen w&#252;rden.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ST_UNREACHABLE">
+            <Original>Not reachable</Original>
+            <German>Nicht erreichbar</German>
+        </Key>
+        <Key ID="STR_ENGSVC_HEADER">
+            <Original>Service Overview</Original>
+            <German>Serviceübersicht</German>
+        </Key>
+        <Key ID="STR_ENGSVC_FOB">
+            <Original>FOB</Original>
+            <German>FOB</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_FOB">
+            <Original>FOB whose engineers and vehicles are shown.</Original>
+            <German>FOB, deren Pioniere und Fahrzeuge angezeigt werden.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ENGINEERS">
+            <Original>Engineers</Original>
+            <German>Pioniere</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_ENGINEERS">
+            <Original>AI engineers at this FOB, on foot and not in a player's group. Idle ones are available for service.</Original>
+            <German>KI-Pioniere an dieser FOB, zu Fuß und nicht in einer Spielergruppe. Freie stehen für den Service bereit.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ENGINEERS_VAL">
+            <Original>Idle: %1&lt;br/&gt;Working: %2   Total: %3</Original>
+            <German>Frei: %1&lt;br/&gt;Im Einsatz: %2   Gesamt: %3</German>
+        </Key>
+        <Key ID="STR_ENGSVC_DEPOT">
+            <Original>Repair Depot</Original>
+            <German>Reparaturdepot</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_DEPOT">
+            <Original>A Repair Depot at the FOB doubles the speed of the engineers.</Original>
+            <German>Ein Reparaturdepot an der FOB verdoppelt das Tempo der Pioniere.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_DEPOT_YES">
+            <Original>Present&lt;br/&gt;Speed x 2</Original>
+            <German>Vorhanden&lt;br/&gt;Tempo x 2</German>
+        </Key>
+        <Key ID="STR_ENGSVC_DEPOT_NO">
+            <Original>Not present</Original>
+            <German>Nicht vorhanden</German>
+        </Key>
+        <Key ID="STR_ENGSVC_RES">
+            <Original>Available for service</Original>
+            <German>Für Service verfügbar</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_RES">
+            <Original>Stock of the FOB minus the CBA option 'Resources minimum limit'.</Original>
+            <German>Bestand der FOB abzüglich der CBA-Option 'Mindestbestand an Ressourcen'.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_RES_VAL">
+            <Original>Supplies: %1  Ammo: %2  Fuel: %3&lt;br/&gt;Minimum limit: %4</Original>
+            <German>Nach.: %1  Mun.: %2  Treib.: %3&lt;br/&gt;Mindestbestand: %4</German>
+        </Key>
+        <Key ID="STR_ENGSVC_COL_NAME">
+            <Original>Vehicle</Original>
+            <German>Fahrzeug</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_NAME">
+            <Original>Vehicles within 100 m of the FOB which stand still and need service. Vehicles with priority are orange.</Original>
+            <German>Fahrzeuge im Umkreis von 100 m um die FOB, die stehen und Service brauchen. Fahrzeuge mit Vorrang sind orange.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_COL_STATUS">
+            <Original>Status</Original>
+            <German>Status</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_STATUS">
+            <Original>What is happening to the vehicle, or why nothing happens.</Original>
+            <German>Was mit dem Fahrzeug passiert, oder warum nichts passiert.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_COL_DMG">
+            <Original>Damage</Original>
+            <German>Schaden</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_DMG">
+            <Original>Damage to be repaired.</Original>
+            <German>Zu reparierender Schaden.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_COL_AMMO">
+            <Original>Ammo</Original>
+            <German>Munition</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_AMMO">
+            <Original>Missing ammo.</Original>
+            <German>Fehlende Munition.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_COL_FUEL">
+            <Original>Fuel</Original>
+            <German>Tank</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_FUEL">
+            <Original>Missing fuel.</Original>
+            <German>Fehlender Treibstoff.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_COL_COST">
+            <Original>Sup / Ammo / Fuel</Original>
+            <German>Nach / Mun / Treib</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_COST">
+            <Original>Remaining costs in supplies / ammo / fuel. Red: not enough resources available.</Original>
+            <German>Restkosten in Nachschub / Munition / Treibstoff. Rot: nicht genug Ressourcen verfügbar.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_COL_NUM">
+            <Original>Eng.</Original>
+            <German>Pion.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_NUM">
+            <Original>Engineers assigned to the vehicle, 4 at most.</Original>
+            <German>Dem Fahrzeug zugeteilte Pioniere, höchstens 4.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_COL_TIME">
+            <Original>Time</Original>
+            <German>Dauer</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_TIME">
+            <Original>Estimated remaining time in real minutes. With ~: if the idle engineers did it.</Original>
+            <German>Geschätzte Restdauer in echten Minuten. Mit ~: wenn die freien Pioniere es machen würden.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ST_WAITING">
+            <Original>Waiting %1</Original>
+            <German>Wartet %1</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ST_QUEUE">
+            <Original>In queue</Original>
+            <German>In der Warteschlange</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ST_ONWAY">
+            <Original>Engineers on the way</Original>
+            <German>Pioniere unterwegs</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ST_WORKING">
+            <Original>In service</Original>
+            <German>Im Service</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ST_NOENGINEERS">
+            <Original>No engineers</Original>
+            <German>Keine Pioniere</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ST_RESOURCES">
+            <Original>Not enough resources</Original>
+            <German>Zu wenig Ressourcen</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ST_LEAK">
+            <Original>Tank leaks</Original>
+            <German>Tank leckt</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ST_ATTACK">
+            <Original>FOB under attack</Original>
+            <German>FOB unter Angriff</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ST_EXCLUDED">
+            <Original>Excluded</Original>
+            <German>Ausgeschlossen</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ST_SUSPENDED">
+            <Original>Service suspended</Original>
+            <German>Service ausgesetzt</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ST_WORKSOFF">
+            <Original>Work switched off</Original>
+            <German>Arbeit abgeschaltet</German>
+        </Key>
+        <Key ID="STR_ENGSVC_ALL">
+            <Original>All vehicles</Original>
+            <German>Alle Fahrzeuge</German>
+        </Key>
+        <Key ID="STR_ENGSVC_NOSEL">
+            <Original>No vehicle selected</Original>
+            <German>Kein Fahrzeug ausgewählt</German>
+        </Key>
+        <Key ID="STR_ENGSVC_EMPTY">
+            <Original>No vehicle at this FOB needs service.</Original>
+            <German>Kein Fahrzeug an dieser FOB braucht Service.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_LOADING">
+            <Original>Waiting for data ...</Original>
+            <German>Warte auf Daten ...</German>
+        </Key>
+        <Key ID="STR_ENGSVC_PRIO">
+            <Original>Service right now</Original>
+            <German>Sofort warten</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_PRIO">
+            <Original>The vehicle goes to the top of the list and skips the waiting time. Busy engineers leave other vehicles until 4 work here.</Original>
+            <German>Das Fahrzeug kommt an die Spitze der Liste, ohne Wartezeit. Beschäftigte Pioniere verlassen andere Fahrzeuge, bis hier 4 arbeiten.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_SKIP">
+            <Original>Do not service</Original>
+            <German>Nicht warten</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_SKIP">
+            <Original>The engineers ignore this vehicle until this is switched off again.</Original>
+            <German>Die Pioniere ignorieren dieses Fahrzeug, bis dies wieder abgeschaltet wird.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_REPAIR">
+            <Original>Repair</Original>
+            <German>Reparieren</German>
+        </Key>
+        <Key ID="STR_ENGSVC_REFUEL">
+            <Original>Refuel</Original>
+            <German>Auftanken</German>
+        </Key>
+        <Key ID="STR_ENGSVC_REARM">
+            <Original>Rearm</Original>
+            <German>Aufmunitionieren</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_WORKS">
+            <Original>Choose what the engineers do with this vehicle.</Original>
+            <German>Auswahl, was die Pioniere an diesem Fahrzeug machen.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_SUSPEND">
+            <Original>Suspend all service</Original>
+            <German>Service aussetzen</German>
+        </Key>
+        <Key ID="STR_ENGSVC_TT_SUSPEND">
+            <Original>No engineer services any vehicle, at any FOB, until this is switched off again.</Original>
+            <German>Kein Pionier wartet ein Fahrzeug, an keiner FOB, bis dies wieder abgeschaltet wird.</German>
+        </Key>
+        <Key ID="STR_ENGSVC_NORIGHTS">
+            <Original>Only a commander can change something here.</Original>
+            <German>Nur ein Kommandant kann hier etwas ändern.</German>
+        </Key>
+        <Key ID="STR_ELITE_UGV">
+            <Original>Elite UGV Enhanced</Original>
+            <German>Elite UGV Enhanced</German>
         </Key>
         <Key ID="STR_HELI_BUILDING">
             <Original>Flight Control</Original>
@@ -4420,6 +4909,22 @@
             <Korean>물류 개요</Korean>
             <Czech>Logistický přehled</Czech>
         </Key>
+		
+		
+		
+		<Key ID="STR_PARAMS_AISERVICE">
+            <Original>AI Service Module</Original>
+            <German>AI Service Modul</German>
+        </Key>
+		<Key ID="STR_SERVICE_ACTION">
+            <Original>-- Service Overview</Original>
+            <German>-- Serviceübersicht</German>
+        </Key>
+		
+		
+		
+		
+		
         <Key ID="STR_ADD">
             <Original>Add</Original>
             <German>Hinzfg</German>
@@ -4770,6 +5275,280 @@
             <Portuguese>Não é possível abortar esta missão neste momento.</Portuguese>
             <Korean>이 수송임무를 당장 중단 할 수 없습니다.</Korean>
             <Czech>Trasu nelze v tuto chvíli zrušit.</Czech>
+        </Key>
+
+        <!-- Logistic Overview rework (Nicoman, 2026-12-21) -->
+        <Key ID="STR_LOGI2_HELPBTN">
+            <Original>? Help</Original>
+            <German>? Hilfe</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_HELPBTN">
+            <Original>Shows or hides the explanation of supply convoys (in place of the map).</Original>
+            <German>Zeigt oder verbirgt die Erklärung der Nachschubkonvois (anstelle der Karte).</German>
+        </Key>
+        <Key ID="STR_LOGI2_LIST_TITLE">
+            <Original>Convoys</Original>
+            <German>Konvois</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_LIST">
+            <Original>Your supply convoys. Each convoy drives one route between two places, back and forth, with AI trucks.</Original>
+            <German>Deine Nachschubkonvois. Jeder Konvoi fährt mit KI-LKWs eine Strecke zwischen zwei Orten hin und her.</German>
+        </Key>
+        <Key ID="STR_LOGI2_NEW">
+            <Original>New convoy</Original>
+            <German>Neuer Konvoi</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_NEW">
+            <Original>Creates an empty convoy (free). Then buy at least one truck for it.</Original>
+            <German>Erstellt einen leeren Konvoi (kostenlos). Danach mindestens einen LKW dafür kaufen.</German>
+        </Key>
+        <Key ID="STR_LOGI2_DELETE">
+            <Original>Delete</Original>
+            <German>Löschen</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_DELETE">
+            <Original>Deletes the selected convoy. Only possible when it has no trucks - sell them first.</Original>
+            <German>Löscht den gewählten Konvoi. Nur möglich, wenn er keine LKWs mehr hat - erst verkaufen.</German>
+        </Key>
+        <Key ID="STR_LOGI2_CONVOY_NAME">
+            <Original>Convoy %1</Original>
+            <German>Konvoi %1</German>
+        </Key>
+        <Key ID="STR_LOGI2_LISTENTRY">
+            <Original>%1 - trucks: %2 - %3</Original>
+            <German>%1 - LKW: %2 - %3</German>
+        </Key>
+        <Key ID="STR_LOGI2_SHORT_IDLE">
+            <Original>waiting</Original>
+            <German>wartet</German>
+        </Key>
+        <Key ID="STR_LOGI2_SHORT_NOTRUCK">
+            <Original>no truck</Original>
+            <German>kein LKW</German>
+        </Key>
+        <Key ID="STR_LOGI2_SHORT_LOAD">
+            <Original>loading</Original>
+            <German>lädt</German>
+        </Key>
+        <Key ID="STR_LOGI2_SHORT_DRIVE">
+            <Original>driving</Original>
+            <German>fährt</German>
+        </Key>
+        <Key ID="STR_LOGI2_SHORT_ABORT">
+            <Original>returning</Original>
+            <German>kehrt zurück</German>
+        </Key>
+        <Key ID="STR_LOGI2_STATUS_LABEL">
+            <Original>Now:</Original>
+            <German>Jetzt:</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_STATUS">
+            <Original>What the convoy is doing at the moment.</Original>
+            <German>Was der Konvoi gerade tut.</German>
+        </Key>
+        <Key ID="STR_LOGI2_ST_IDLE">
+            <Original>Waiting for orders</Original>
+            <German>Wartet auf einen Auftrag</German>
+        </Key>
+        <Key ID="STR_LOGI2_ST_NOTRUCK">
+            <Original>Buy a truck first</Original>
+            <German>Erst einen LKW kaufen</German>
+        </Key>
+        <Key ID="STR_LOGI2_ST_LOAD">
+            <Original>Unloading / loading at %1</Original>
+            <German>Entlädt / lädt in %1</German>
+        </Key>
+        <Key ID="STR_LOGI2_ST_DRIVE">
+            <Original>Driving to %1</Original>
+            <German>Fährt nach %1</German>
+        </Key>
+        <Key ID="STR_LOGI2_ST_ABORT">
+            <Original>Stopped - returning to %1</Original>
+            <German>Gestoppt - fährt zurück nach %1</German>
+        </Key>
+        <Key ID="STR_LOGI2_TIME_LABEL">
+            <Original>Time left:</Original>
+            <German>Restzeit:</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_TIME">
+            <Original>Minutes until the current step (loading or driving) is done.</Original>
+            <German>Minuten, bis der aktuelle Schritt (Laden oder Fahren) fertig ist.</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_NOSPACE">
+            <Original>The storage area at this place is full. The convoy waits until there is free space.</Original>
+            <German>Das Lager an diesem Ort ist voll. Der Konvoi wartet, bis wieder Platz frei ist.</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_NORES">
+            <Original>There is nothing to load at this place (no storage area or not enough in stock). The convoy waits.</Original>
+            <German>An diesem Ort gibt es nichts zu laden (kein Lager oder nicht genug vorrätig). Der Konvoi wartet.</German>
+        </Key>
+        <Key ID="STR_LOGI2_NEXT">
+            <Original>Next stop:</Original>
+            <German>Nächster Halt:</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_NEXT">
+            <Original>The place the convoy goes to next.</Original>
+            <German>Der Ort, zu dem der Konvoi als Nächstes fährt.</German>
+        </Key>
+        <Key ID="STR_LOGI2_CARGO_TITLE">
+            <Original>Trucks and cargo on board</Original>
+            <German>LKWs und Ladung an Bord</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_CARGO">
+            <Original>What the trucks are carrying right now.</Original>
+            <German>Was die LKWs gerade geladen haben.</German>
+        </Key>
+        <Key ID="STR_LOGI2_TRUCKS">
+            <Original>Trucks:</Original>
+            <German>LKWs:</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_TRUCKS">
+            <Original>Each truck carries up to 300 per trip (3 crates of 100). More trucks = more per trip.</Original>
+            <German>Jeder LKW trägt bis zu 300 pro Fahrt (3 Kisten zu 100). Mehr LKWs = mehr pro Fahrt.</German>
+        </Key>
+        <Key ID="STR_LOGI2_ONBOARD_SUPPLIES">
+            <Original>Supplies:</Original>
+            <German>Nachschub:</German>
+        </Key>
+        <Key ID="STR_LOGI2_ONBOARD_AMMO">
+            <Original>Ammo:</Original>
+            <German>Munition:</German>
+        </Key>
+        <Key ID="STR_LOGI2_ONBOARD_FUEL">
+            <Original>Fuel:</Original>
+            <German>Treibstoff:</German>
+        </Key>
+        <Key ID="STR_LOGI2_BUY">
+            <Original>+ Buy truck</Original>
+            <German>+ LKW kaufen</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_BUY">
+            <Original>Costs 100 supplies and 100 fuel, taken from the storage area of the FOB you are at. Only while the convoy waits for orders.</Original>
+            <German>Kostet 100 Nachschub und 100 Treibstoff aus dem Lager der FOB, an der du stehst. Nur solange der Konvoi auf einen Auftrag wartet.</German>
+        </Key>
+        <Key ID="STR_LOGI2_SELL">
+            <Original>- Sell truck</Original>
+            <German>- LKW verkaufen</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_SELL">
+            <Original>Gives back 50 supplies and 50 fuel to the storage area of the FOB you are at (needs free space). Only while the convoy waits for orders.</Original>
+            <German>Gibt 50 Nachschub und 50 Treibstoff in das Lager der FOB zurück, an der du stehst (braucht freien Platz). Nur solange der Konvoi auf einen Auftrag wartet.</German>
+        </Key>
+        <Key ID="STR_LOGI2_A_TITLE">
+            <Original>A - load here, bring to B</Original>
+            <German>A - hier laden, nach B bringen</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_A">
+            <Original>Place A: the convoy starts here. The amounts below are taken from A and brought to B.</Original>
+            <German>Ort A: hier beginnt der Konvoi. Die Mengen darunter werden in A geladen und nach B gebracht.</German>
+        </Key>
+        <Key ID="STR_LOGI2_B_TITLE">
+            <Original>B - load here, bring back to A</Original>
+            <German>B - hier laden, zurück nach A bringen</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_B">
+            <Original>Place B: the other end of the route. The amounts below are taken from B and brought back to A.</Original>
+            <German>Ort B: das andere Ende der Strecke. Die Mengen darunter werden in B geladen und zurück nach A gebracht.</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_PLACE">
+            <Original>A FOB or a captured production sector. In brackets: what is stored there now (supplies / ammo / fuel). Loading and unloading need a storage area there.</Original>
+            <German>Eine FOB oder ein eroberter Produktionssektor. In Klammern: was dort gerade lagert (Nachschub / Munition / Treibstoff). Zum Laden und Entladen braucht der Ort ein Lager.</German>
+        </Key>
+        <Key ID="STR_LOGI2_PLACEENTRY">
+            <Original>%1  [%2 / %3 / %4]</Original>
+            <German>%1  [%2 / %3 / %4]</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_FIXED">
+            <Original>The route is set while the convoy is on its way. It is cleared when all is delivered or the convoy was stopped.</Original>
+            <German>Die Strecke steht fest, solange der Konvoi unterwegs ist. Sie wird frei, wenn alles geliefert ist oder der Konvoi gestoppt wurde.</German>
+        </Key>
+        <Key ID="STR_LOGI2_SUPPLIES">
+            <Original>Supplies</Original>
+            <German>Nachschub</German>
+        </Key>
+        <Key ID="STR_LOGI2_AMMO">
+            <Original>Ammo</Original>
+            <German>Munition</German>
+        </Key>
+        <Key ID="STR_LOGI2_FUEL">
+            <Original>Fuel</Original>
+            <German>Treibstoff</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_AMOUNT_A">
+            <Original>Total amount to bring from A to B, whole number (e.g. 600 = 6 crates). The convoy drives back and forth until it is all delivered. 0 = nothing. Each resource can only go in one direction.</Original>
+            <German>Gesamtmenge von A nach B, ganze Zahl (z.B. 600 = 6 Kisten). Der Konvoi fährt hin und her, bis alles geliefert ist. 0 = nichts. Jede Ressource nur in eine Richtung.</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_AMOUNT_B">
+            <Original>Total amount to bring back from B to A, whole number (e.g. 300 = 3 crates). 0 = nothing. Each resource can only go in one direction.</Original>
+            <German>Gesamtmenge von B zurück nach A, ganze Zahl (z.B. 300 = 3 Kisten). 0 = nichts. Jede Ressource nur in eine Richtung.</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_AMOUNT_LEFT">
+            <Original>Still to be loaded in this direction (goes down with every trip).</Original>
+            <German>Noch in diese Richtung zu laden (wird mit jeder Fahrt weniger).</German>
+        </Key>
+        <Key ID="STR_LOGI2_SAVE">
+            <Original>Start convoy</Original>
+            <German>Konvoi starten</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_SAVE">
+            <Original>Sends the convoy on its way: load at A, drive to B, unload, load, drive back - until all amounts are delivered.</Original>
+            <German>Schickt den Konvoi los: in A laden, nach B fahren, entladen, laden, zurückfahren - bis alle Mengen geliefert sind.</German>
+        </Key>
+        <Key ID="STR_LOGI2_ABORT">
+            <Original>Stop and return</Original>
+            <German>Stoppen und zurückkehren</German>
+        </Key>
+        <Key ID="STR_LOGI2_TT_ABORT">
+            <Original>Cancels the orders. The trucks drive back to the place they came from, unload there, and then wait for new orders.</Original>
+            <German>Bricht den Auftrag ab. Die LKWs fahren zum letzten Ort zurück, entladen dort und warten dann auf einen neuen Auftrag.</German>
+        </Key>
+        <Key ID="STR_LOGI2_ROUTE">
+            <Original>Route: %1 km, about %2 min one way.&lt;br/&gt;Per trip up to %3 in total (%4 trucks x 300).</Original>
+            <German>Strecke: %1 km, etwa %2 Min. pro Richtung.&lt;br/&gt;Pro Fahrt bis zu %3 insgesamt (%4 LKW x 300).</German>
+        </Key>
+        <Key ID="STR_LOGI2_ROUTE_NONE">
+            <Original>Choose place A and B to see distance and driving time.&lt;br/&gt;Per trip up to %1 in total.</Original>
+            <German>Wähle Ort A und B, um Entfernung und Fahrzeit zu sehen.&lt;br/&gt;Pro Fahrt bis zu %1 insgesamt.</German>
+        </Key>
+        <Key ID="STR_LOGI2_ROUTE_NOTRUCK">
+            <Original>&lt;t color='#ff8000'&gt;This convoy has no truck yet.&lt;/t&gt;&lt;br/&gt;Click '+ Buy truck' first.</Original>
+            <German>&lt;t color='#ff8000'&gt;Dieser Konvoi hat noch keinen LKW.&lt;/t&gt;&lt;br/&gt;Zuerst '+ LKW kaufen' klicken.</German>
+        </Key>
+        <Key ID="STR_LOGI2_EMPTY">
+            <Original>&lt;t align='center' size='1.1'&gt;No convoy yet.&lt;/t&gt;&lt;br/&gt;&lt;br/&gt;&lt;t align='center'&gt;Click 'New convoy' at the bottom left to create one.&lt;br/&gt;The help on the right explains the rest.&lt;/t&gt;</Original>
+            <German>&lt;t align='center' size='1.1'&gt;Noch kein Konvoi.&lt;/t&gt;&lt;br/&gt;&lt;br/&gt;&lt;t align='center'&gt;Unten links auf 'Neuer Konvoi' klicken.&lt;br/&gt;Die Hilfe rechts erklärt den Rest.&lt;/t&gt;</German>
+        </Key>
+        <Key ID="STR_LOGI2_ERR_TITLE">
+            <Original>Convoy can't start</Original>
+            <German>Konvoi kann nicht starten</German>
+        </Key>
+        <Key ID="STR_LOGI2_ERR_NOTRUCK">
+            <Original>This convoy has no truck. Buy at least one first.</Original>
+            <German>Dieser Konvoi hat keinen LKW. Zuerst mindestens einen kaufen.</German>
+        </Key>
+        <Key ID="STR_LOGI2_ERR_CHOOSE">
+            <Original>Choose a place for A and for B.</Original>
+            <German>Wähle einen Ort für A und für B.</German>
+        </Key>
+        <Key ID="STR_LOGI2_ERR_PLACES">
+            <Original>A and B are the same place. Choose two different places.</Original>
+            <German>A und B sind derselbe Ort. Wähle zwei verschiedene Orte.</German>
+        </Key>
+        <Key ID="STR_LOGI2_ERR_NOTHING">
+            <Original>Nothing to transport. Enter at least one amount (e.g. 300 fuel from A to B).</Original>
+            <German>Nichts zu transportieren. Gib mindestens eine Menge ein (z.B. 300 Treibstoff von A nach B).</German>
+        </Key>
+        <Key ID="STR_LOGI2_ERR_BOTHWAYS">
+            <Original>%1 is set for both directions. Each resource can only go one way - set it to 0 on one side.</Original>
+            <German>%1 ist für beide Richtungen eingetragen. Jede Ressource geht nur in eine Richtung - eine Seite auf 0 setzen.</German>
+        </Key>
+        <Key ID="STR_LOGI2_ERR_ROUTE">
+            <Original>Convoy %1 already drives between these two places. Only one convoy per route.</Original>
+            <German>Konvoi %1 fährt schon zwischen diesen beiden Orten. Nur ein Konvoi pro Strecke.</German>
+        </Key>
+        <Key ID="STR_LOGI2_HELP">
+            <Original>&lt;t size='1.25' font='PuristaBold'&gt;How supply convoys work&lt;/t&gt;&lt;br/&gt;AI trucks move resources between two places for you - FOBs and captured production sectors. Nobody has to drive.&lt;br/&gt;&lt;br/&gt;&lt;t font='PuristaBold' color='#ffc000'&gt;1. New convoy&lt;/t&gt; - creates an empty convoy (free).&lt;br/&gt;&lt;t font='PuristaBold' color='#ffc000'&gt;2. + Buy truck&lt;/t&gt; - 100 supplies + 100 fuel from the storage of the FOB you are at. Each truck carries 300 per trip (3 crates).&lt;br/&gt;&lt;t font='PuristaBold' color='#ffc000'&gt;3. Choose A and B&lt;/t&gt; - the numbers in brackets show what is stored there now: [supplies / ammo / fuel].&lt;br/&gt;&lt;t font='PuristaBold' color='#ffc000'&gt;4. Enter amounts&lt;/t&gt; - under A what goes from A to B, under B what comes back from B to A. Each resource only in one direction.&lt;br/&gt;&lt;t font='PuristaBold' color='#ffc000'&gt;5. Start convoy&lt;/t&gt; - the trucks load, drive, unload and come back, again and again, until all amounts are delivered. Then the convoy waits for new orders.&lt;br/&gt;&lt;br/&gt;&lt;t size='1.1' font='PuristaBold'&gt;Example&lt;/t&gt;&lt;br/&gt;The factory sector Pyrgos has 900 fuel, your FOB Bravo needs fuel and has spare supplies.&lt;br/&gt;A = Pyrgos: Fuel 900.   B = FOB Bravo: Supplies 300.&lt;br/&gt;With 2 trucks (600 per trip): 600 fuel to Bravo, 300 supplies back to Pyrgos, then the last 300 fuel to Bravo.&lt;br/&gt;&lt;br/&gt;&lt;t size='1.1' font='PuristaBold'&gt;Good to know&lt;/t&gt;&lt;br/&gt;- Driving: about 400 m per minute. Loading or unloading: 3 crates per minute.&lt;br/&gt;- Both places need a storage area with free space, and the goods must be in stock. Otherwise the convoy waits (shown in red).&lt;br/&gt;- Only one convoy per route. Trucks can only be bought or sold while the convoy waits.&lt;br/&gt;- With a bad civilian reputation, convoys can be ambushed on the way - then trucks and cargo are lost.&lt;br/&gt;- 'Stop and return' cancels the orders: the trucks drive back, unload and wait.&lt;br/&gt;- '- Sell truck' gives back 50 supplies + 50 fuel.</Original>
+            <German>&lt;t size='1.25' font='PuristaBold'&gt;So funktionieren Nachschubkonvois&lt;/t&gt;&lt;br/&gt;KI-LKWs bringen Ressourcen zwischen zwei Orten hin und her - FOBs und eroberte Produktionssektoren. Niemand muss selbst fahren.&lt;br/&gt;&lt;br/&gt;&lt;t font='PuristaBold' color='#ffc000'&gt;1. Neuer Konvoi&lt;/t&gt; - erstellt einen leeren Konvoi (kostenlos).&lt;br/&gt;&lt;t font='PuristaBold' color='#ffc000'&gt;2. + LKW kaufen&lt;/t&gt; - 100 Nachschub + 100 Treibstoff aus dem Lager der FOB, an der du stehst. Jeder LKW trägt 300 pro Fahrt (3 Kisten).&lt;br/&gt;&lt;t font='PuristaBold' color='#ffc000'&gt;3. A und B wählen&lt;/t&gt; - die Zahlen in Klammern zeigen, was dort gerade lagert: [Nachschub / Munition / Treibstoff].&lt;br/&gt;&lt;t font='PuristaBold' color='#ffc000'&gt;4. Mengen eintragen&lt;/t&gt; - unter A, was von A nach B geht, unter B, was von B zurück nach A kommt. Jede Ressource nur in eine Richtung.&lt;br/&gt;&lt;t font='PuristaBold' color='#ffc000'&gt;5. Konvoi starten&lt;/t&gt; - die LKWs laden, fahren, entladen und kommen zurück, immer wieder, bis alle Mengen geliefert sind. Dann wartet der Konvoi auf einen neuen Auftrag.&lt;br/&gt;&lt;br/&gt;&lt;t size='1.1' font='PuristaBold'&gt;Beispiel&lt;/t&gt;&lt;br/&gt;Der Fabriksektor Pyrgos hat 900 Treibstoff, deine FOB Bravo braucht Treibstoff und hat Nachschub übrig.&lt;br/&gt;A = Pyrgos: Treibstoff 900.   B = FOB Bravo: Nachschub 300.&lt;br/&gt;Mit 2 LKWs (600 pro Fahrt): 600 Treibstoff nach Bravo, 300 Nachschub zurück nach Pyrgos, dann die letzten 300 Treibstoff nach Bravo.&lt;br/&gt;&lt;br/&gt;&lt;t size='1.1' font='PuristaBold'&gt;Gut zu wissen&lt;/t&gt;&lt;br/&gt;- Fahren: etwa 400 m pro Minute. Laden oder Entladen: 3 Kisten pro Minute.&lt;br/&gt;- Beide Orte brauchen ein Lager mit freiem Platz, und die Ware muss vorrätig sein. Sonst wartet der Konvoi (rot angezeigt).&lt;br/&gt;- Nur ein Konvoi pro Strecke. LKWs nur kaufen oder verkaufen, während der Konvoi wartet.&lt;br/&gt;- Bei schlechtem Ruf bei der Zivilbevölkerung können Konvois unterwegs überfallen werden - dann sind LKWs und Ladung verloren.&lt;br/&gt;- 'Stoppen und zurückkehren' bricht den Auftrag ab: die LKWs fahren zurück, entladen und warten.&lt;br/&gt;- '- LKW verkaufen' gibt 50 Nachschub + 50 Treibstoff zurück.</German>
         </Key>
 
         <!-- English adaptations in v0.95, need translations. -->
@@ -6054,6 +6833,20 @@
             <Korean>생산</Korean>
             <Czech>Produkce</Czech>
         </Key>
+		
+		
+		
+		
+		
+		<Key ID="STR_PARAMS_DEBUG_SERVICE">
+            <Original>Service</Original>
+            <German>Service</German>
+        </Key>
+		
+		
+		
+		
+		
         <!-- Added/Changed in 0.963a -->
         <Key ID="STR_PARAMS_LOADSAVEPARAMS">
             <Original>Load/Save Parameters</Original>
@@ -7064,6 +7857,11 @@
             <Portuguese>Pontuação:</Portuguese>
             <Czech>Skóre:</Czech>
         </Key>
+        <Key ID="STR_KPPLM_CAMPAIGNTIME">
+            <Original>Campaign time:</Original>
+            <English>Campaign time:</English>
+            <German>Kampagnenzeit:</German>
+        </Key>
         <Key ID="STR_KPPLM_PLAYTIME">
             <English>Playtime:</English>
             <Chinese>遊戲時間</Chinese>
@@ -7360,6 +8158,176 @@
 		<Key ID="STR_UNFLIP_PARAM2">
             <English>Vet's unflipping</English>
             <German>Vets Methode</German>
+        </Key>
+        <Key ID="STR_PARAMS_CARRIERDEPARTURE">
+            <Original>Carrier leaves the operations area</Original>
+            <English>Carrier leaves the operations area</English>
+            <German>Träger verlässt das Einsatzgebiet</German>
+        </Key>
+        <Key ID="STR_PARAMS_CARRIER_D3">
+            <Original>After 3 days</Original>
+            <English>After 3 days</English>
+            <German>Nach 3 Tagen</German>
+        </Key>
+        <Key ID="STR_PARAMS_CARRIER_D5">
+            <Original>After 5 days</Original>
+            <English>After 5 days</English>
+            <German>Nach 5 Tagen</German>
+        </Key>
+        <Key ID="STR_PARAMS_CARRIER_D7">
+            <Original>After 7 days</Original>
+            <English>After 7 days</English>
+            <German>Nach 7 Tagen</German>
+        </Key>
+        <Key ID="STR_PARAMS_CARRIER_D10">
+            <Original>After 10 days</Original>
+            <English>After 10 days</English>
+            <German>Nach 10 Tagen</German>
+        </Key>
+        <Key ID="STR_PARAMS_CARRIER_D14">
+            <Original>After 14 days</Original>
+            <English>After 14 days</English>
+            <German>Nach 14 Tagen</German>
+        </Key>
+        <Key ID="STR_PARAMS_CARRIER_D21">
+            <Original>After 21 days</Original>
+            <English>After 21 days</English>
+            <German>Nach 21 Tagen</German>
+        </Key>
+        <Key ID="STR_PARAMS_CARRIER_RANDOM">
+            <Original>Random, but not too early for the difficulty</Original>
+            <English>Random, but not too early for the difficulty</English>
+            <German>Zuf?llig, aber nicht zu fr?h f?r die Schwierigkeit</German>
+        </Key>
+        <Key ID="STR_KPLIB_CARRIER_WARNING">
+            <Original>Attention! This is carrier operations base USS Freedom. An enemy strike fleet has been detected inbound. ETA 36 hours. No naval reinforcements are available at the moment. We are forced to leave in 24 hours. Over and out.</Original>
+            <English>Attention! This is carrier operations base USS Freedom. An enemy strike fleet has been detected inbound. ETA 36 hours. No naval reinforcements are available at the moment. We are forced to leave in 24 hours. Over and out.</English>
+            <German>Achtung! Hier spricht die Trägerbasis USS Freedom. Ein feindlicher Angriffsverband wurde im Anmarsch entdeckt. Ankunft in 36 Stunden. Derzeit sind keine Marineverstärkungen verfügbar. Wir sind gezwungen, in 24 Stunden abzulegen. Over and out.</German>
+        </Key>
+        <Key ID="STR_KPLIB_CARRIER_REMIND">
+            <Original>USS Freedom leaves in %1 hours. Get your vehicles and equipment off the deck, whatever stays there is lost.</Original>
+            <English>USS Freedom leaves in %1 hours. Get your vehicles and equipment off the deck, whatever stays there is lost.</English>
+            <German>Die USS Freedom legt in %1 Stunden ab. Holt eure Fahrzeuge und Ausr?stung vom Deck, was dort bleibt, ist verloren.</German>
+        </Key>
+        <Key ID="STR_KPLIB_CARRIER_REMIND_1">
+            <Original>Attention! USS Freedom leaves in ONE hour. Last chance to get your vehicles and equipment off the deck!</Original>
+            <English>Attention! USS Freedom leaves in ONE hour. Last chance to get your vehicles and equipment off the deck!</English>
+            <German>Achtung! Die USS Freedom legt in EINER Stunde ab. Letzte Gelegenheit, Fahrzeuge und Ausr?stung vom Deck zu holen!</German>
+        </Key>
+        <Key ID="STR_KPLIB_CARRIER_REMIND_30MIN">
+            <Original>Attention! USS Freedom leaves in 30 minutes. Clear the deck!</Original>
+            <English>Attention! USS Freedom leaves in 30 minutes. Clear the deck!</English>
+            <German>Achtung! Die USS Freedom legt in 30 Minuten ab. Deck r?umen!</German>
+        </Key>
+        <Key ID="STR_PARAMS_VICTORYFLEET">
+            <Original>Enemy Fleet needs to be completely destroyed</Original>
+            <English>Enemy Fleet needs to be completely destroyed</English>
+            <German>Feindliche Flotte muss komplett zerstört werden</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_VICTORYFLEET">
+            <Original>      - Additional victory condition. Only if there is an enemy fleet (parameter above and mods).</Original>
+            <English>      - Additional victory condition. Only if there is an enemy fleet (parameter above and mods).</English>
+            <German>      - Zus?tzliche Siegesbedingung. Nur, wenn es eine feindliche Flotte gibt (Parameter und Mods).</German>
+        </Key>
+        <Key ID="STR_PARAMS_YES">
+            <Original>Yes</Original>
+            <English>Yes</English>
+            <German>Ja</German>
+        </Key>
+        <Key ID="STR_PARAMS_NO">
+            <Original>No</Original>
+            <English>No</English>
+            <German>Nein</German>
+        </Key>
+        <Key ID="STR_KPLIB_FLEET_REMAINS">
+            <Original>The island is ours, but the enemy fleet is still out there. Sink every last ship!</Original>
+            <English>The island is ours, but the enemy fleet is still out there. Sink every last ship!</English>
+            <German>Die Insel gehört uns, aber die feindliche Flotte ist noch da draußen. Versenkt jedes einzelne Schiff!</German>
+        </Key>
+        <Key ID="STR_STATS_FLEET_DESTROYED">
+            <Original>The enemy fleet: completely destroyed</Original>
+            <English>The enemy fleet: completely destroyed</English>
+            <German>Die feindliche Flotte: komplett vernichtet</German>
+        </Key>
+        <Key ID="STR_STATS_FLEET_SURVIVED">
+            <Original>The enemy fleet: got away</Original>
+            <English>The enemy fleet: got away</English>
+            <German>Die feindliche Flotte: entkommen</German>
+        </Key>
+        <Key ID="STR_STATS_FLEET_SUNK">
+            <Original>Enemy warships sunk: %1 of %2</Original>
+            <English>Enemy warships sunk: %1 of %2</English>
+            <German>Feindliche Kriegsschiffe versenkt: %1 von %2</German>
+        </Key>
+        <Key ID="STR_STATS_FLEET_DRONES">
+            <Original>Fleet drones shot down: %1</Original>
+            <English>Fleet drones shot down: %1</English>
+            <German>Abgeschossene Drohnen der Flotte: %1</German>
+        </Key>
+        <Key ID="STR_STATS_FLEET_SHELLS">
+            <Original>Naval shells fired at you: %1</Original>
+            <English>Naval shells fired at you: %1</English>
+            <German>Schiffsgranaten auf euch abgefeuert: %1</German>
+        </Key>
+        <Key ID="STR_STATS_FLEET_MISSILES">
+            <Original>Cruise missiles fired at you: %1</Original>
+            <English>Cruise missiles fired at you: %1</English>
+            <German>Marschflugkörper auf euch abgefeuert: %1</German>
+        </Key>
+        <Key ID="STR_STATS_FLEET_THANKS">
+            <Original>To everyone who hid under a bush: we saw you.</Original>
+            <English>To everyone who hid under a bush: we saw you.</English>
+            <German>An alle, die sich unter einem Busch versteckt haben: Wir haben euch gesehen.</German>
+        </Key>
+        <Key ID="STR_PARAMS_CARRIER_LEVEL">
+            <Original>By difficulty (day 21 to 3)</Original>
+            <English>By difficulty (day 21 to 3)</English>
+            <German>Nach Schwierigkeit (Tag 21 bis 3)</German>
+        </Key>
+        <Key ID="STR_KPLIB_FLEET_ARRIVED">
+            <Original>All units, this is HQ. The enemy fleet has reached the area. Stay off the open coast, watch the sky for drones and hide your vehicles!</Original>
+            <English>All units, this is HQ. The enemy fleet has reached the area. Stay off the open coast, watch the sky for drones and hide your vehicles!</English>
+            <German>An alle Einheiten, hier HQ. Die feindliche Flotte ist im Einsatzgebiet. Meidet offene K?sten, achtet auf Drohnen und versteckt eure Fahrzeuge!</German>
+        </Key>
+        <Key ID="STR_KPLIB_FLEET_LATE">
+            <Original>All units, this is HQ. An enemy strike fleet has been detected inbound. ETA 36 hours. Our carrier is gone, we are on our own. Prepare yourselves!</Original>
+            <English>All units, this is HQ. An enemy strike fleet has been detected inbound. ETA 36 hours. Our carrier is gone, we are on our own. Prepare yourselves!</English>
+            <German>An alle Einheiten, hier HQ. Eine feindliche Angriffsflotte ist im Anmarsch. Ankunft in 36 Stunden. Unser Tr?ger ist weg, wir sind auf uns allein gestellt. Bereitet euch vor!</German>
+        </Key>
+        <Key ID="STR_KPLIB_FLEET_LASTBATTLE">
+            <Original>The island is ours, but the enemy fleet is coming for revenge! It will be here in about %1 minutes. Dig in, this is the last battle!</Original>
+            <English>The island is ours, but the enemy fleet is coming for revenge! It will be here in about %1 minutes. Dig in, this is the last battle!</English>
+            <German>Die Insel geh?rt uns, aber die feindliche Flotte kommt, um Rache zu nehmen! In etwa %1 Minuten ist sie hier. Grabt euch ein, das ist die letzte Schlacht!</German>
+        </Key>
+        <Key ID="STR_KPLIB_HANGAR_CLOSE">
+            <Original>Close the hangar doors</Original>
+            <English>Close the hangar doors</English>
+            <German>Hangartore schlie?en</German>
+        </Key>
+        <Key ID="STR_KPLIB_HANGAR_OPEN">
+            <Original>Open the hangar doors</Original>
+            <English>Open the hangar doors</English>
+            <German>Hangartore ?ffnen</German>
+        </Key>
+        <Key ID="STR_KPLIB_CARRIER_DEPART">
+            <Original>Attention! This is carrier operations base USS Freedom. We are departing now. Godspeed.</Original>
+            <English>Attention! This is carrier operations base USS Freedom. We are departing now. Godspeed.</English>
+            <German>Achtung! Hier spricht die Trägerbasis USS Freedom. Wir legen jetzt ab. Viel Glück und Gottes Segen.</German>
+        </Key>
+        <Key ID="STR_KPLIB_CARRIER_LZ">
+            <Original>Landing zone</Original>
+            <English>Landing zone</English>
+            <German>Landezone</German>
+        </Key>
+        <Key ID="STR_KPLIB_CARRIER_LZ_DROP">
+            <Original>All FOBs are lost. A FOB container has been airdropped at grid</Original>
+            <English>All FOBs are lost. A FOB container has been airdropped at grid</English>
+            <German>Alle FOBs sind verloren. Ein FOB-Container wurde abgeworfen bei Planquadrat</German>
+        </Key>
+        <Key ID="STR_KPLIB_CARRIER_NODEPLOY">
+            <Original>Waiting for a landing zone...</Original>
+            <English>Waiting for a landing zone...</English>
+            <German>Warte auf eine Landezone...</German>
         </Key>
     </Package>
 </Project>

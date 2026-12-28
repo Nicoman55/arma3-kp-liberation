@@ -24,6 +24,7 @@ if (isNull _veh) exitWith {["Null object given"] call BIS_fnc_error; false};
 // UAV units can only have AI units. Besides, the lower routine WILL not work for UAVs. The driver will not be able to be moved in for whatever reason.
 if (unitIsUAV _veh) exitWith {
 	createVehicleCrew _veh;
+	[_veh] call KPLIB_fnc_eliteGunner;		// 'Elite UGV Enhanced' only
 	(group ((crew _veh) select 0)) setBehaviour "SAFE";
 	true
 };

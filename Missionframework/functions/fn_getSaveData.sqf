@@ -26,15 +26,10 @@ private _allCrates = [];
 private _crew = [];
 private _cargo = [];
 
-// Get all blufor groups
-private _allBlueGroups = allGroups select {
-    (side _x == GRLIB_side_friendly) &&                 // Only blufor groups
-    {isNull objectParent (leader _x)} &&                // Make sure it's an infantry group
-    {!(((units _x) select {alive _x}) isEqualTo [])}    // At least one unit has to be alive
-};
+private _savedCrew = [];    // Units which are saved as crew of a vehicle
 
-// Fetch all objects and AI groups near each FOB
-private ["_fobPos", "_fobObjects", "_grpUnits", "_fobMines"];
+// Fetch all objects near each FOB
+private ["_fobPos", "_fobObjects", "_fobMines"];
 {
     _fobPos = _x;
     _fobObjects = (_fobPos nearObjects (GRLIB_fob_range * 1.2)) select {
@@ -51,14 +46,6 @@ private ["_fobPos", "_fobObjects", "_grpUnits", "_fobMines"];
 
     _allObjects = _allObjects + (_fobObjects select {!((toLower (typeOf _x)) in KPLIB_storageBuildings)});
     _allStorages = _allStorages + (_fobObjects select {(_x getVariable ["KP_liberation_storage_type",-1]) == 0});
-
-    // Process all groups near this FOB
-    {
-        // Get only living AI units of the group by excluding possible POWs currently in the player group
-        _grpUnits = (units _x) select {!(isPlayer _x) && (alive _x) && !((typeOf _x) in KPLIB_o_inf_classes) && !((typeOf _x) in militia_squad)};
-        // Add to save array
-        _aiGroups pushBack [getPosATL (leader _x), (_grpUnits apply {typeOf _x})];
-    } forEach (_allBlueGroups select {(_fobPos distance2D (leader _x)) < (GRLIB_fob_range * 1.2)});
 
     // Save all mines around FOB
     _fobMines = allMines inAreaArray [_fobPos, GRLIB_fob_range * 1.2, GRLIB_fob_range * 1.2];
@@ -84,7 +71,7 @@ private ["_savedPos", "_savedVecDir", "_savedVecUp", "_class", "_crew", "_cargo"
     // Determine if vehicle is crewed
 	if (({!isPlayer _x} count (crew _x) ) > 0 && !(unitIsUAV _x)) then {		
 			{
-				if (alive _x) then {_crew pushBack [typeOf _x, assignedVehicleRole _x]};
+				if (alive _x && {!isPlayer _x} && {!(_x isEqualTo player)}) then {_crew pushBack [typeOf _x, assignedVehicleRole _x]};
 			} forEach (crew _x);
         };
 	// Build inventory array, if cargo in not to be cleared
@@ -97,9 +84,41 @@ private ["_savedPos", "_savedVecDir", "_savedVecUp", "_class", "_crew", "_cargo"
         (!(_class in civilian_vehicles) || {_x getVariable ["KPLIB_seized", false]}) &&
         (!((toLower _class) in KPLIB_o_allVeh_classes) || {_x getVariable ["KPLIB_captured", false]})
     ) then {
-		_objectsToSave pushBack [_class, _savedpos, _savedvecdir, _savedvecup, _crew, _cargo];
+		// Damage, fuel and ammo, only with the parameter "AI Service Module"
+		private _state = [];
+		if ((missionNamespace getVariable ["KPLIB_engineersActive", false]) && {_x isKindOf "LandVehicle" || {_x isKindOf "Air"} || {_x isKindOf "Ship"}}) then {
+			_state = [_x] call KPLIB_fnc_getVehicleState;
+		};
+		_objectsToSave pushBack [_class, _savedpos, _savedvecdir, _savedvecup, _crew, _cargo, _x getVariable ["KPLIB_eliteUgv", false], _state, [_x] call KPLIB_fnc_shelterDoors];
+		if !(_crew isEqualTo []) then {_savedCrew append (crew _x)};
     };
 } forEach _allObjects;
+
+// Save all AI groups near a FOB. After the vehicles, as their saved crew must not be saved a second time as infantry
+private ["_leader", "_leaderOnFoot", "_grpUnits", "_grpPos"];
+{
+    _leader = leader _x;
+    _leaderOnFoot = isNull objectParent _leader;
+
+    // Get only living AI units of the group by excluding possible POWs currently in the player group.
+    // If the leader is in a vehicle, only the units on foot are taken
+    _grpUnits = (units _x) select {
+        (alive _x) &&
+        {!isPlayer _x} &&
+        {!(_x isEqualTo player)} &&
+        {!(_x in _savedCrew)} &&
+        {!((typeOf _x) in KPLIB_o_inf_classes)} &&
+        {!((typeOf _x) in militia_squad)} &&
+        {isNull objectParent _x || {_leaderOnFoot && {!unitIsUAV (objectParent _x)}}}
+    };
+
+    if !(_grpUnits isEqualTo []) then {
+        _grpPos = getPosATL ([_grpUnits select 0, _leader] select _leaderOnFoot);
+        if ((GRLIB_all_fobs findIf {(_x distance2D _grpPos) < (GRLIB_fob_range * 1.2)}) > -1) then {
+            _aiGroups pushBack [_grpPos, _grpUnits apply {typeOf _x}];
+        };
+    };
+} forEach (allGroups select {side _x == GRLIB_side_friendly});
 
 // Save all storages and resources
 private ["_supplyValue", "_ammoValue", "_fuelValue"];
@@ -188,6 +207,10 @@ private _weights = [
     air_weight
 ];
 
+// Ships of the enemy fleet. Still the old data while they are being placed after loading
+private _fleetShips = missionNamespace getVariable ["KPLIB_fleetShips", []];
+if (_fleetShips isEqualTo [] && {!isNil "NIC_FLEET_fnc_saveFleet"} && {!isNil "NIC_FLEET_ships"}) then {_fleetShips = [] call NIC_FLEET_fnc_saveFleet};
+
 // Pack the save data in the save array
 [
     kp_liberation_version,
@@ -213,5 +236,14 @@ private _weights = [
     _allCrates,
     KPLIB_sectorTowers,
     KPLIB_AA_used_positions,
-    KPLIB_AA_opfor_turret_types
+    KPLIB_AA_opfor_turret_types,
+    [],     // was used by the old, removed AI service; keeps the order of older saves
+    KPLIB_carrier,
+    missionNamespace getVariable ["KPLIB_svcSuspended", false],
+    [
+        (missionNamespace getVariable ["KPLIB_fleet", [0]]) select 0,
+        missionNamespace getVariable ["NIC_FLEET_stats", [0, 0, 0, 0, 0]],
+        missionNamespace getVariable ["KPLIB_fleetArrival", -1],
+        _fleetShips
+    ]
 ] // return

@@ -33,7 +33,7 @@ if (_sector in sectors_bigtown) then {
 };
 _amount = round(_amount * (sqrt (GRLIB_unitcap)));
 
-_amount = round(_amount * KPLIB_civActivityDaytimeModifier #floor dayTime);
+_amount = round(_amount * (KPLIB_civActivityDaytimeModifier select (floor dayTime)));
 
 // Spawn civilians
 private _grp = grpNull;

@@ -49,6 +49,15 @@ if (KPPLM_KPR) then {
     } forEach [_ctrlLabelRank, _ctrlRank, _ctrlLabelScore, _ctrlScore, _ctrlLabelPlaytime, _ctrlPlaytime];
 };
 
+// In-game time since the start of the campaign (start date from carrier_manager.sqf)
+private _campaign = "-";
+if (!isNil "KPLIB_campaignStart") then {
+    private _now = date;
+    private _hours = 0 max round ((((_now select 0) - (KPLIB_campaignStart select 0)) + (dateToNumber _now) - (dateToNumber KPLIB_campaignStart)) * 8760 * 60) / 60;
+    _campaign = format ["%1d %2h", floor (_hours / 24), floor (_hours % 24)];
+};
+(_dialog displayCtrl 7580318) ctrlSetText _campaign;
+
 // Fill group list with all groups leaded by players
 {
     if (player in units _x) then {

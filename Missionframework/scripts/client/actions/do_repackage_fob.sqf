@@ -14,6 +14,7 @@ if (dorepackage > 0) then {
         GRLIB_all_fobs = GRLIB_all_fobs - [_fob];
         KP_liberation_clearances deleteAt (KP_liberation_clearances findIf {(_x select 0) isEqualTo _fob});
         publicVariable "GRLIB_all_fobs";
+        if (hasInterface) then {[] call KPLIB_fnc_tintFobHouses};   // Tinter Furniture: keep FOBs free
         publicVariable "KP_liberation_clearances";
     };
 

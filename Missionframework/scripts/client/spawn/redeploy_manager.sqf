@@ -6,6 +6,7 @@ KPLIB_respawnPositionsList = [];
 fullmap = 0;
 private _old_fullmap = 0;
 private _oldsel = -999;
+private _oldCount = -1;
 private _standard_map_pos = [];
 private _frame_pos = [];
 
@@ -44,6 +45,7 @@ while {true} do {
     createDialog "liberation_deploy";
     deploy = 0;
     _oldsel = -999;
+    private _oldButton = [];
 
     showCinemaBorder false;
     camUseNVG false;
@@ -89,7 +91,10 @@ while {true} do {
 
     while {dialog && alive player && deploy == 0} do {
         // ARRAY - [[NAME, POSITION(, OBJECT)], ...]
-        KPLIB_respawnPositionsList = [[_basenamestr, getposATL startbase]];
+        KPLIB_respawnPositionsList = [];
+        if !(missionNamespace getVariable ["KPLIB_carrierDeparted", false]) then {
+            KPLIB_respawnPositionsList pushBack [_basenamestr, getposATL startbase];
+        };
 
         {
             KPLIB_respawnPositionsList pushBack [
@@ -112,6 +117,23 @@ while {true} do {
             };
         };
 
+        // Carrier gone and no FOB: FOB boxes/trucks are the landing zones
+        if ((missionNamespace getVariable ["KPLIB_carrierDeparted", false]) && {GRLIB_all_fobs isEqualTo []}) then {
+            {
+                KPLIB_respawnPositionsList pushBack [
+                    format ["%1 - %2", localize "STR_KPLIB_CARRIER_LZ", mapGridPosition _x],
+                    getPosATL _x
+                ];
+            } forEach (((entities FOB_box_typename) + (entities FOB_truck_typename)) select {alive _x});
+        };
+        if (KPLIB_respawnPositionsList isEqualTo []) then {
+            KPLIB_respawnPositionsList pushBack [localize "STR_KPLIB_CARRIER_NODEPLOY", getPosATL player];
+        };
+        if !(count KPLIB_respawnPositionsList isEqualTo _oldCount) then {
+            _oldCount = count KPLIB_respawnPositionsList;
+            _oldsel = -999;
+        };
+
         lbClear DEPLOY_LIST_IDC;
         {
             lbAdd [DEPLOY_LIST_IDC, (_x select 0)];
@@ -123,10 +145,6 @@ while {true} do {
 
         if (lbCurSel DEPLOY_LIST_IDC != _oldsel) then {
             _oldsel = lbCurSel DEPLOY_LIST_IDC;
-            private _objectpos = [0,0,0];
-            if (dialog) then {
-                _objectpos = ((KPLIB_respawnPositionsList select _oldsel) select 1);
-            };
             respawn_object setPosATL ((KPLIB_respawnPositionsList select _oldsel) select 1);
             private _startdist = 120;
             private _enddist = 120;
@@ -136,14 +154,6 @@ while {true} do {
                     _startdist = 200;
                     _enddist = 300;
                     _alti = 30;
-                };
-                // Disable if sector is under attack
-                if (!KPLIB_respawnOnAttackedSectors && {_objectpos in KPLIB_sectorsUnderAttack}) then {
-                    (DEPLOY_DISPLAY displayCtrl DEPLOY_BUTTON_IDC) ctrlSetText localize "STR_DEPLOY_UNDERATTACK";
-                    (DEPLOY_DISPLAY displayCtrl DEPLOY_BUTTON_IDC) ctrlEnable false;
-                } else {
-                    (DEPLOY_DISPLAY displayCtrl DEPLOY_BUTTON_IDC) ctrlSetText localize "STR_DEPLOY_BUTTON";
-                    (DEPLOY_DISPLAY displayCtrl DEPLOY_BUTTON_IDC) ctrlEnable true;
                 };
             };
 
@@ -161,6 +171,20 @@ while {true} do {
             respawn_camera camcommit 0;
             respawn_camera camSetPos [(getpos respawn_object select 0) - 70, (getpos respawn_object select 1) - _enddist, (getpos respawn_object select 2) + _alti];
             respawn_camera camcommit 90;
+        };
+
+        // Deploy button: checked all the time, as an attack can start or end while the dialog is open
+        if (dialog) then {
+            private _entry = KPLIB_respawnPositionsList select (((lbCurSel DEPLOY_LIST_IDC) max 0) min ((count KPLIB_respawnPositionsList) - 1));
+            // FOB under attack
+            private _attacked = !KPLIB_respawnOnAttackedSectors && {(_entry select 1) in KPLIB_sectorsUnderAttack};
+            // Nothing to deploy to yet (carrier gone, waiting for a landing zone)
+            private _nothing = (_entry select 0) == localize "STR_KPLIB_CARRIER_NODEPLOY";
+            if !([_attacked, _nothing] isEqualTo _oldButton) then {
+                _oldButton = [_attacked, _nothing];
+                (DEPLOY_DISPLAY displayCtrl DEPLOY_BUTTON_IDC) ctrlSetText localize (["STR_DEPLOY_BUTTON", "STR_DEPLOY_UNDERATTACK"] select _attacked);
+                (DEPLOY_DISPLAY displayCtrl DEPLOY_BUTTON_IDC) ctrlEnable (!_attacked && !_nothing);
+            };
         };
 
         if (_old_fullmap != fullmap) then {
@@ -192,7 +216,7 @@ while {true} do {
         if ((lbCurSel 203) > 0) then {
             private _selectedLoadout = _loadouts_data select ((lbCurSel 203) - 1);
             if (KP_liberation_ace && KP_liberation_arsenal_type) then {
-                player setUnitLoadout (_selectedLoadout select 1);
+                [player, _selectedLoadout select 1] call CBA_fnc_setLoadout;    // 2026-12-15: ACE extended loadout format (see open_arsenal.sqf)
             } else {
                 [player, [profileNamespace, _selectedLoadout]] call BIS_fnc_loadInventory;
             };
