@@ -248,3 +248,6 @@ Test shortcut (server / host debug console, param must not be "Disabled", at lea
 * **FOB reported by the fleet** (`fob_report_manager.sqf`): a drone which watches a FOB for 3 minutes calls a battlegroup to it, from difficulty 3 on.
 * **Respawn** on an attacked FOB is always possible if there is no other place.
 * **Fixed:** after the end of a campaign the deleted save was written again when the last player left.
+
+## 2026-12-29 - version number
+* Title, version text and `KP_liberation_version` say 0.97.0 now (were still 0.96.7a.1). Old saves load as before.
