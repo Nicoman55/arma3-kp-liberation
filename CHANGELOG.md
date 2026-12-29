@@ -8,13 +8,17 @@ Needs NIC HAFM Fleet 0.20 and NIC HAFM Fleet Patch v0.59 for the parts about the
 * Added: The radar building of a FOB shows enemy drones, cruise missiles and artillery shells within 16 km on the map of all players, shells with point of impact and countdown. Drones and cruise missiles go to the data link too.
 * Added: If the assault on a sector takes too long, the ships send drones to search the area. Time and kind of sector by difficulty.
 * Added: A FOB which is watched by a drone of the fleet is attacked by ground forces, from difficulty 3 on.
-* Added: Parameter "Last stand" (default No). Once the carrier has left, the campaign can be lost: no FOB, FOB box, FOB truck or respawn truck left and the last player dead. Own outro, the save is deleted. FOB boxes, FOB trucks and respawn trucks are saved wherever they are parked.
+* Added: Message after the start if the fleet parameters contradict each other or the fleet mods are missing.
+* Added: Parameter "Last stand" (default Yes). Once the carrier has left, the campaign can be lost: no FOB, FOB box, FOB truck or respawn truck left and the last player dead. Own outro, the save is deleted. FOB boxes, FOB trucks and respawn trucks are saved wherever they are parked.
 
 **Changed**
+* Tweaked: The fleet parameters have their own block "Enemy fleet" with "Enemy fleet arrives, carrier leaves" as main switch.
+* Tweaked: New defaults: the fleet arrives by difficulty, it must be destroyed for the victory, "Last stand" is on. Without the fleet mods set the main switch to "No fleet, carrier stays", otherwise the carrier leaves and no fleet comes.
 * Tweaked: Respawn on an attacked FOB is always possible if there is no other place to respawn.
 
 **Fixed**
 * Fixed: After the end of a campaign the deleted save was written again when the last player left the server.
+* Fixed: Script error when a player deployed before the arsenal list was ready.
 * Fixed: Script errors of the sector monitor when all sectors were captured and the campaign went on.
 * Fixed: The closing credits also ran on the dedicated server and on headless clients.
 

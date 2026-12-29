@@ -244,6 +244,8 @@ while {true} do {
     };
 
     if (KP_liberation_arsenalUsePreset) then {
+        // whoever deploys very fast after the start is quicker than init_arsenal.sqf: the check failed with a script error
+        waitUntil {uiSleep 0.2; !isNil "KPLIB_arsenalReady"};
         [_backpack] call KPLIB_fnc_checkGear;
     };
 

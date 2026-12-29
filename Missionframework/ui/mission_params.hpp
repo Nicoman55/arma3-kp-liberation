@@ -265,11 +265,36 @@ class Params {
         texts[] = {""};
         default = "";
     };
+    class SpacerFleet {
+        title = "";
+        values[] = {""};
+        texts[] = {""};
+        default = "";
+    };
+    class FleetOptions {
+        title = $STR_PARAMS_FLEETOPTIONS;
+        values[] = {""};
+        texts[] = {""};
+        default = "";
+    };
+    // main switch of this block
+    class CarrierDeparture {
+        title = $STR_PARAMS_CARRIERDEPARTURE;
+        values[] = {0, 100, 99, 3, 5, 7, 10, 14, 21};
+        texts[] = {$STR_PARAMS_CARRIER_OFF, $STR_PARAMS_CARRIER_LEVEL, $STR_PARAMS_CARRIER_RANDOM, $STR_PARAMS_CARRIER_D3, $STR_PARAMS_CARRIER_D5, $STR_PARAMS_CARRIER_D7, $STR_PARAMS_CARRIER_D10, $STR_PARAMS_CARRIER_D14, $STR_PARAMS_CARRIER_D21};
+        default = 100;
+    };
+    class Info_CarrierDeparture {
+        title = $STR_PARAMINFO_CARRIERDEPARTURE;
+        values[] = {""};
+        texts[] = {""};
+        default = "";
+    };
     class VictoryFleet {
         title = $STR_PARAMS_VICTORYFLEET;
         values[] = {0, 1};
         texts[] = {$STR_PARAMS_NO, $STR_PARAMS_YES};
-        default = 0;
+        default = 1;
     };
     class Info_VictoryFleet {
         title = $STR_PARAMINFO_VICTORYFLEET;
@@ -281,7 +306,7 @@ class Params {
         title = $STR_PARAMS_LASTSTAND;
         values[] = {0, 1};
         texts[] = {$STR_PARAMS_NO, $STR_PARAMS_YES};
-        default = 0;
+        default = 1;
     };
     class Info_LastStand {
         title = $STR_PARAMINFO_LASTSTAND;
@@ -537,18 +562,6 @@ class Params {
     };
     class Info_AiServiceModule2 {
         title = $STR_PARAMINFO_AISERVICE2;
-        values[] = {""};
-        texts[] = {""};
-        default = "";
-    };
-    class CarrierDeparture {
-        title = $STR_PARAMS_CARRIERDEPARTURE;
-        values[] = {0, 100, 3, 5, 7, 10, 14, 21, 99};
-        texts[] = {$STR_PARAMS_DISABLED, $STR_PARAMS_CARRIER_LEVEL, $STR_PARAMS_CARRIER_D3, $STR_PARAMS_CARRIER_D5, $STR_PARAMS_CARRIER_D7, $STR_PARAMS_CARRIER_D10, $STR_PARAMS_CARRIER_D14, $STR_PARAMS_CARRIER_D21, $STR_PARAMS_CARRIER_RANDOM};
-        default = 0;
-    };
-    class Info_CarrierDeparture {
-        title = $STR_PARAMINFO_CARRIERDEPARTURE;
         values[] = {""};
         texts[] = {""};
         default = "";

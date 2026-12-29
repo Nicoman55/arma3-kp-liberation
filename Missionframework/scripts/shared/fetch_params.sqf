@@ -69,8 +69,8 @@ if(isServer) then {
     GET_PARAM_BOOL(KPLIB_directArsenal, "DirectArsenal", 0);
     GET_PARAM_BOOL(KP_liberation_playermenu, "PlayerMenu", 1);
 	GET_PARAM(KP_liberation_victoryCondition, "VictoryCondition", 4);
-	GET_PARAM(KPLIB_victoryFleet, "VictoryFleet", 0);
-	GET_PARAM(KPLIB_lastStand, "LastStand", 0);
+	GET_PARAM(KPLIB_victoryFleet, "VictoryFleet", 1);
+	GET_PARAM(KPLIB_lastStand, "LastStand", 1);
 
     // Deactivate BI Revive when ACE Medical is running
     if (isClass (configfile >> "CfgPatches" >> "ace_medical")) then {
@@ -108,7 +108,7 @@ if(isServer) then {
 	
 	
 	GET_PARAM_BOOL(KPLIB_AIservice, "AiServiceModule", 1);
-    GET_PARAM(KPLIB_carrierDeparture, "CarrierDeparture", 0);
+    GET_PARAM(KPLIB_carrierDeparture, "CarrierDeparture", 100);
 	
 	
 	
@@ -364,6 +364,15 @@ if (!isDedicated && hasInterface) then {
         case 4: {_value = localize "STR_PARAMS_VICTORYCONDITION_4";};
         default {_value = localize "STR_PARAMS_VICTORYCONDITION_0";};
     };
+    _text = _text + format ["<font color='#ff8000'>%1</font><br />%2<br /><br />", _param, _value];
+
+    _param = localize "STR_PARAMS_CARRIERDEPARTURE";
+    _value = localize (switch (KPLIB_carrierDeparture) do {
+        case 0: {"STR_PARAMS_CARRIER_OFF"};
+        case 99: {"STR_PARAMS_CARRIER_RANDOM"};
+        case 100: {"STR_PARAMS_CARRIER_LEVEL"};
+        default {format ["STR_PARAMS_CARRIER_D%1", KPLIB_carrierDeparture]};
+    });
     _text = _text + format ["<font color='#ff8000'>%1</font><br />%2<br /><br />", _param, _value];
 
     _param = localize "STR_PARAMS_VICTORYFLEET";

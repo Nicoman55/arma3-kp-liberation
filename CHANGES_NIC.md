@@ -251,3 +251,13 @@ Test shortcut (server / host debug console, param must not be "Disabled", at lea
 
 ## 2026-12-29 - version number
 * Title, version text and `KP_liberation_version` say 0.97.0 now (were still 0.96.7a.1). Old saves load as before.
+
+## 2026-12-29 - own parameter block "Enemy fleet"
+* The parameters of the fleet stand together: main switch "Enemy fleet arrives, carrier leaves" (was "Carrier leaves the operations area"),
+  "Victory: the fleet must be destroyed too" and "Last stand". Names, order and texts only, class names and values are the same.
+* Message after the start if they contradict each other or the mods are missing (`fleet_param_check.sqf`). The overview on the map shows the main switch.
+
+## 2026-12-29 - deploying right after the start
+* **Fixed:** script error in `fn_checkGear.sqf` when a player deployed before the arsenal list was ready. The check waits for it now.
+* **New lobby defaults** (Chris' own settings): `CarrierDeparture` = By difficulty (was off), `VictoryFleet` = Yes, `LastStand` = Yes (both were No).
+  All other defaults already matched.

@@ -72,6 +72,7 @@ execVM "scripts\client\ui\tutorial_manager.sqf";
 execVM "scripts\client\markers\update_production_sites.sqf";
 execVM "scripts\client\markers\radar_map.sqf";
 execVM "scripts\client\misc\last_stand_menu.sqf";
+execVM "scripts\client\misc\fleet_param_check.sqf";
 
 player addMPEventHandler ["MPKilled", {_this spawn kill_manager;}];
 player addEventHandler ["GetInMan", {[_this select 2] spawn kp_fuel_consumption;}];

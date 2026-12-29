@@ -101,6 +101,7 @@ if (KP_liberation_arsenalUsePreset) then {
 
     // Lowercase all classnames
     KP_liberation_allowed_items = KP_liberation_allowed_items apply {toLower _x};
+    KPLIB_arsenalReady = true;      // the list is complete, gear can be checked (redeploy_manager.sqf)
 } else {
     [missionNamespace, true] call BIS_fnc_addVirtualWeaponCargo;
     [missionNamespace, true] call BIS_fnc_addVirtualMagazineCargo;

@@ -3925,9 +3925,9 @@
             <German>      - Deaktiviert: keine Pioniere, jeder Serverneustart macht alle Fahrzeuge wieder neu.</German>
         </Key>
         <Key ID="STR_PARAMINFO_CARRIERDEPARTURE">
-            <Original>      - The USS Freedom leaves after this many in-game days, the enemy fleet comes 12 h later.</Original>
-            <English>      - The USS Freedom leaves after this many in-game days, the enemy fleet comes 12 h later.</English>
-            <German>      - Die USS Freedom l?uft nach so vielen Spieltagen aus, 12 h sp?ter kommt die feindliche Flotte.</German>
+            <Original>      - Main switch of this block. The fleet comes 12 h after the carrier has left. Needs the HAFM mods.</Original>
+            <English>      - Main switch of this block. The fleet comes 12 h after the carrier has left. Needs the HAFM mods.</English>
+            <German>      - Hauptschalter für diesen Block. Die Flotte kommt 12 h nach dem Auslaufen. Braucht die HAFM-Mods.</German>
         </Key>
         <Key ID="STR_PARAMINFO_CR_BUILDING">
             <Original>      - Damaged: any damage costs reputation. Destroyed: only a collapsed building does.</Original>
@@ -8159,10 +8159,30 @@
             <English>Vet's unflipping</English>
             <German>Vets Methode</German>
         </Key>
+        <Key ID="STR_PARAMS_FLEETOPTIONS">
+            <Original>== ENEMY FLEET ==</Original>
+            <English>== ENEMY FLEET ==</English>
+            <German>== FEINDLICHE FLOTTE ==</German>
+        </Key>
+        <Key ID="STR_PARAMS_CARRIER_OFF">
+            <Original>No fleet, carrier stays</Original>
+            <English>No fleet, carrier stays</English>
+            <German>Keine Flotte, Träger bleibt</German>
+        </Key>
+        <Key ID="STR_KPLIB_CHECK_NOFLEET">
+            <Original>Check the mission parameters: "%1" is on, but no enemy fleet will come and the carrier stays. The main switch is "%2".</Original>
+            <English>Check the mission parameters: "%1" is on, but no enemy fleet will come and the carrier stays. The main switch is "%2".</English>
+            <German>Prüft die Missionsparameter: "%1" ist an, aber es kommt keine feindliche Flotte und der Träger bleibt. Der Hauptschalter ist "%2".</German>
+        </Key>
+        <Key ID="STR_KPLIB_CHECK_NOMODS">
+            <Original>The enemy fleet is switched on, but its mods are missing: HAFM NAVY (both mods), NIC HAFM Fleet and NIC HAFM Fleet Patch. The carrier will leave, but no fleet will come.</Original>
+            <English>The enemy fleet is switched on, but its mods are missing: HAFM NAVY (both mods), NIC HAFM Fleet and NIC HAFM Fleet Patch. The carrier will leave, but no fleet will come.</English>
+            <German>Die feindliche Flotte ist eingeschaltet, aber ihre Mods fehlen: HAFM NAVY (beide Mods), NIC HAFM Fleet und NIC HAFM Fleet Patch. Der Träger läuft aus, aber es kommt keine Flotte.</German>
+        </Key>
         <Key ID="STR_PARAMS_CARRIERDEPARTURE">
-            <Original>Carrier leaves the operations area</Original>
-            <English>Carrier leaves the operations area</English>
-            <German>Träger verlässt das Einsatzgebiet</German>
+            <Original>Enemy fleet arrives, carrier leaves</Original>
+            <English>Enemy fleet arrives, carrier leaves</English>
+            <German>Feindliche Flotte kommt, Träger läuft aus</German>
         </Key>
         <Key ID="STR_PARAMS_CARRIER_D3">
             <Original>After 3 days</Original>
@@ -8220,14 +8240,14 @@
             <German>Achtung! Die USS Freedom legt in 30 Minuten ab. Deck r?umen!</German>
         </Key>
         <Key ID="STR_PARAMS_VICTORYFLEET">
-            <Original>Enemy Fleet needs to be completely destroyed</Original>
-            <English>Enemy Fleet needs to be completely destroyed</English>
-            <German>Feindliche Flotte muss komplett zerstört werden</German>
+            <Original>Victory: the fleet must be destroyed too</Original>
+            <English>Victory: the fleet must be destroyed too</English>
+            <German>Sieg: Auch die Flotte muss zerstört werden</German>
         </Key>
         <Key ID="STR_PARAMINFO_VICTORYFLEET">
-            <Original>      - Additional victory condition. Only if there is an enemy fleet (parameter above and mods).</Original>
-            <English>      - Additional victory condition. Only if there is an enemy fleet (parameter above and mods).</English>
-            <German>      - Zus?tzliche Siegesbedingung. Nur, wenn es eine feindliche Flotte gibt (Parameter und Mods).</German>
+            <Original>      - Only with an enemy fleet. Yes: capture all you need AND sink every ship.</Original>
+            <English>      - Only with an enemy fleet. Yes: capture all you need AND sink every ship.</English>
+            <German>      - Nur mit feindlicher Flotte. Ja: Alles Nötige erobern UND jedes Schiff versenken.</German>
         </Key>
         <Key ID="STR_PARAMS_YES">
             <Original>Yes</Original>
@@ -8330,9 +8350,9 @@
             <German>Letztes Gefecht: Die Kampagne kann verloren werden</German>
         </Key>
         <Key ID="STR_PARAMINFO_LASTSTAND">
-            <Original>      - Carrier gone, no FOB left, all players dead: campaign lost, save deleted. No: free FOB container.</Original>
-            <English>      - Carrier gone, no FOB left, all players dead: campaign lost, save deleted. No: free FOB container.</English>
-            <German>      - Träger weg, keine FOB, alle tot: Kampagne verloren, Spielstand gelöscht. Nein: neuer FOB-Container.</German>
+            <Original>      - Only after the carrier has left. No FOB and all players dead: save deleted. No: free FOB container.</Original>
+            <English>      - Only after the carrier has left. No FOB and all players dead: save deleted. No: free FOB container.</English>
+            <German>      - Erst wenn der Träger weg ist. Keine FOB und alle tot: Spielstand gelöscht. Nein: neuer FOB-Container.</German>
         </Key>
         <Key ID="STR_KPLIB_LS_BEGIN">
             <Original>Our last FOB is gone. There are no reinforcements any more! If you are still alive, stay alive and find a way to build a new FOB.</Original>
