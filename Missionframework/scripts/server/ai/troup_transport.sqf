@@ -7,7 +7,8 @@ sleep 1;
 
 private _transGrp = (group (driver _transVeh));
 private _start_pos = getpos _transVeh;
-private _objPos =  [getpos _transVeh] call KPLIB_fnc_getNearestBluforObjective;
+private _target = _transGrp getVariable ["KPLIB_target", []];
+private _objPos = if (_target in GRLIB_all_fobs) then {_target} else {[getpos _transVeh] call KPLIB_fnc_getNearestBluforObjective};
 private _unload_distance = 500;
 private _crewcount = count crew _transVeh;
 
@@ -20,6 +21,7 @@ waitUntil {
 
 if ((alive _transVeh) && (alive (driver _transVeh))) then {
     _infGrp = createGroup [GRLIB_side_enemy, true];
+    if !(_target isEqualTo []) then {_infGrp setVariable ["KPLIB_target", _target, true]};
 
     {
         [_x, _start_pos, _infGrp, "PRIVATE", 0.5] call KPLIB_fnc_createManagedUnit;

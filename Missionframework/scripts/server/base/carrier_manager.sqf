@@ -130,7 +130,8 @@ if ((KPLIB_carrier select 0) < 2 && {_param > 0}) then {
 };
 
 // After departure: make sure players always have a way back into the game
-if ((KPLIB_carrier select 0) isEqualTo 2) then {
+// With the parameter "LastStand" there is no free box, see last_stand_manager.sqf
+if ((KPLIB_carrier select 0) isEqualTo 2 && {KPLIB_lastStand isEqualTo 0}) then {
     while {true} do {
         sleep 30;
         if (GRLIB_all_fobs isEqualTo []) then {

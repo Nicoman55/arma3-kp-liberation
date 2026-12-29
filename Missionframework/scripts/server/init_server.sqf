@@ -51,6 +51,11 @@ execVM "scripts\server\base\huron_manager.sqf";
 execVM "scripts\server\base\startvehicle_spawn.sqf";
 execVM "scripts\server\base\carrier_manager.sqf";                         // optional carrier departure (param CarrierDeparture)
 execVM "scripts\server\base\fleet_manager.sqf";                           // enemy fleet (mod NIC HAFM Fleet), param VictoryFleet
+execVM "scripts\server\base\informant_manager.sqf";                       // informants tell about the enemy fleet, by civil reputation
+execVM "scripts\server\base\radar_manager.sqf";                           // radar dome: drones, cruise missiles and shells within 16 km
+execVM "scripts\server\base\sector_search_manager.sqf";                   // ships send drones to sectors under a long assault
+execVM "scripts\server\base\fob_report_manager.sqf";                       // a FOB found by the fleet is attacked by ground forces
+execVM "scripts\server\base\last_stand_manager.sqf";                       // the campaign can be lost, param LastStand
 [] call KPLIB_fnc_createSuppModules;
 execVM "scripts\server\battlegroup\counter_battlegroup.sqf";
 execVM "scripts\server\battlegroup\random_battlegroups.sqf";

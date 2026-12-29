@@ -277,6 +277,18 @@ class Params {
         texts[] = {""};
         default = "";
     };
+    class LastStand {
+        title = $STR_PARAMS_LASTSTAND;
+        values[] = {0, 1};
+        texts[] = {$STR_PARAMS_NO, $STR_PARAMS_YES};
+        default = 0;
+    };
+    class Info_LastStand {
+        title = $STR_PARAMINFO_LASTSTAND;
+        values[] = {""};
+        texts[] = {""};
+        default = "";
+    };
     class Spacer1 {
         title = "";
         values[] = {""};

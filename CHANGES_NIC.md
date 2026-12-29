@@ -218,3 +218,33 @@ Test shortcut (server / host debug console, param must not be "Disabled", at lea
 
 ## Shed and hangar under Logistics (2026-12-26)
 * The two shelters moved from "Buildings" (free) to "Logistics" in the build menu, behind the hangar slot. They are still placed, saved and recycled like buildings.
+
+## 2026-12-29 - bugs found by the campaign test
+* **Sector monitor** (`fn_sectorMonitor.fsm`): with every sector taken and the enemy fleet still alive, it took
+  a sector out of an empty list and threw about nine script errors a second until the end of the war. Fixed.
+* **End screen** (`remote_call_endgame.sqf`): the credits also ran on the dedicated server and the headless
+  client, which have no screen, and threw script errors there. Now only on players' machines.
+
+## 2026-12-29 - informants
+* **Informants** (`informant_manager.sqf`): tell about the enemy fleet, by civil reputation. Above 10: warning of its drones. Above 30:
+  direction of the tanker about 18 in-game hours after it has stopped. Above 50: direction and distance after about 6 hours.
+  Above 70: a report every morning around 9 am. Saved with the fleet (5th value of index 27), old saves load.
+
+## 2026-12-29 - radar dome
+* **Radar dome** (`radar_manager.sqf`, `radar_shells.sqf`, `radar_map.sqf`): as long as a dome stands at a FOB, every player sees enemy
+  drones, cruise missiles and artillery shells within 16 km on the map. Drones and cruise missiles go to the data link too.
+
+## 2026-12-29 - sector search
+* **Sector search** (`sector_search_manager.sqf`): when the assault on a sector takes too long, the ships within 12 km send drones, which
+  search 1 km around it for 2 in-game hours. Difficulty 0: after 6 hours, big cities only. Difficulty 7: after 1 hour, every sector.
+  The same sector again after 6 hours at the earliest.
+* **Radar dome**: enemy shells with a line to the point of impact and a countdown, like the artillery computer.
+
+## 2026-12-29 - last stand
+* **Parameter "Last stand"** (default No, `last_stand_manager.sqf`, `last_stand_menu.sqf`): with the carrier gone and no way back (FOB, FOB box or
+  truck, respawn truck) the campaign is lost when the last player on the island is dead or leaves by the menu. Own outro, save deleted.
+  Survivors hear a rumour about a FOB container (reputation above 0, own sector). After a crash there is one last chance.
+  FOB boxes, FOB trucks and respawn trucks are saved wherever they are parked. Save index 28.
+* **FOB reported by the fleet** (`fob_report_manager.sqf`): a drone which watches a FOB for 3 minutes calls a battlegroup to it, from difficulty 3 on.
+* **Respawn** on an attacked FOB is always possible if there is no other place.
+* **Fixed:** after the end of a campaign the deleted save was written again when the last player left.

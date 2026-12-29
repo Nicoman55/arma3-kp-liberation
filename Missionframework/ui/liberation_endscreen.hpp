@@ -13,6 +13,7 @@ class liberation_endscreen {
         h = (0.05 * safezoneH);
     };
     class Title: EndText {
+        idc = 688;
         style = ST_CENTER;
         sizeEx = 0.1 * safezoneH;
         x = (0.2 * safezoneW + safezoneX);
@@ -22,6 +23,7 @@ class liberation_endscreen {
         text = $STR_VICTORY_TITLE;
     };
     class SubTitle: Title {
+        idc = 689;
         sizeEx = 0.04 * safezoneH;
         y = (0.24 * safezoneH + safezoneY);
         text = $STR_VICTORY_TEXT;

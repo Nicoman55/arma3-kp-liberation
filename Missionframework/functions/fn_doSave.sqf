@@ -17,6 +17,9 @@
 
 if (!isServer) exitWith {false};
 
+// The campaign is over and its save deleted: the last player who leaves must not write it again
+if (GRLIB_endgame == 1 || {missionNamespace getVariable ["KPLIB_saveClosed", false]}) exitWith {false};
+
 if (!KPLIB_init) exitWith {
     ["Framework is not initalized, skipping save!", "SAVE"] call KPLIB_fnc_log;
     false

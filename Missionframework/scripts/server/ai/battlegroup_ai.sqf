@@ -7,7 +7,8 @@ if (isNil "reset_battlegroups_ai") then {reset_battlegroups_ai = false};
 
 sleep (5 + (random 5));
 
-private _objPos = [getPos (leader _grp)] call KPLIB_fnc_getNearestBluforObjective;
+private _objPos = _grp getVariable ["KPLIB_target", []];        // sent to a certain FOB, as long as it stands
+if (_objPos isEqualTo [] || {!(_objPos in GRLIB_all_fobs)}) then {_objPos = [getPos (leader _grp)] call KPLIB_fnc_getNearestBluforObjective};
 
 [_objPos] remoteExec ["remote_call_incoming"];
 

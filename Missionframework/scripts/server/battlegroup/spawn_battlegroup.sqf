@@ -1,13 +1,18 @@
 // TODO Refactor and create function
 params [
     ["_spawn_marker", "", [""]],
-    ["_infOnly", false, [false]]
+    ["_infOnly", false, [false]],
+    ["_target", [], [[]]]           // FOB which has to be attacked, then _spawn_marker is the place to start (fob_report_manager.sqf)
 ];
 
 if (GRLIB_endgame == 1) exitWith {};
 
-_spawn_marker = [[2000, 1000] select _infOnly, 3000, false, markerPos _spawn_marker] call KPLIB_fnc_getOpforSpawnPoint;
+if (_target isEqualTo []) then {
+    _spawn_marker = [[2000, 1000] select _infOnly, 3000, false, markerPos _spawn_marker] call KPLIB_fnc_getOpforSpawnPoint;
+};
 if (_spawn_marker isEqualTo "") exitWith {};
+
+private _objective = if (_target isEqualTo []) then {[markerPos _spawn_marker] call KPLIB_fnc_getNearestBluforObjective} else {_target};
 
 GRLIB_last_battlegroup_time = diag_tickTime;
 
@@ -35,6 +40,7 @@ if (_infOnly) then {
 	};
 	_bg_groups pushBack _grp;
 	{
+	   if !(_target isEqualTo []) then {_x setVariable ["KPLIB_target", _target, true]};
 	   [_x] spawn battlegroup_ai;
 	} forEach _bg_groups;
 } else {
@@ -52,12 +58,13 @@ if (_infOnly) then {
 		sleep 0.5;
 
 		(crew _vehicle) joinSilent _nextgrp;
+		if !(_target isEqualTo []) then {_nextgrp setVariable ["KPLIB_target", _target, true]};
 		[_nextgrp] spawn battlegroup_ai;
 		_bg_groups pushback _nextgrp;
 
 		if ((_x in opfor_troup_transports) && ([] call KPLIB_fnc_getOpforCap < GRLIB_battlegroup_cap)) then {
 			if (_vehicle isKindOf "Air") then {
-				[[markerPos _spawn_marker] call KPLIB_fnc_getNearestBluforObjective, _vehicle] spawn send_paratroopers;
+				[_objective, _vehicle] spawn send_paratroopers;
 			} else {
 				[_vehicle] spawn troup_transport;
 			};
@@ -65,7 +72,7 @@ if (_infOnly) then {
 	} forEach _selected_opfor_battlegroup;
 
 	if (GRLIB_csat_aggressivity > 0.9) then {
-		[[markerPos _spawn_marker] call KPLIB_fnc_getNearestBluforObjective] spawn spawn_air;
+		[_objective] spawn spawn_air;
 	};
 };
 

@@ -31,6 +31,9 @@ KPLIB_sectorsUnderAttack pushBack _thispos;
 publicVariable "KPLIB_sectorsUnderAttack";
 
 [_thispos, 1] remoteExec ["remote_call_fob"];
+if (KPLIB_lastStand isEqualTo 1 && {count GRLIB_all_fobs < 2} && {missionNamespace getVariable ["KPLIB_carrierDeparted", false]}) then {
+    ["STR_KPLIB_LS_LASTFOB", [], false, "HQ"] remoteExec ["KPLIB_fnc_carrierRadio", 0];
+};
 _attacktime = GRLIB_vulnerability_timer;
 
 while { _attacktime > 0 && ( _ownership == GRLIB_side_enemy || _ownership == GRLIB_side_resistance ) } do {

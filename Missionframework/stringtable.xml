@@ -8244,6 +8244,171 @@
             <English>The island is ours, but the enemy fleet is still out there. Sink every last ship!</English>
             <German>Die Insel gehört uns, aber die feindliche Flotte ist noch da draußen. Versenkt jedes einzelne Schiff!</German>
         </Key>
+        <Key ID="STR_KPLIB_INFORMANT_EYES">
+            <Original>Fishermen have seen the enemy fleet. It has eyes in the sky: its drones are searching the island for us. Hide your vehicles and stay under cover!</Original>
+            <English>Fishermen have seen the enemy fleet. It has eyes in the sky: its drones are searching the island for us. Hide your vehicles and stay under cover!</English>
+            <German>Fischer haben die feindliche Flotte gesehen. Sie hat Augen am Himmel: Ihre Drohnen suchen die Insel nach uns ab. Versteckt eure Fahrzeuge und bleibt in Deckung!</German>
+        </Key>
+        <Key ID="STR_KPLIB_INFORMANT_DIRECTION">
+            <Original>Word from the fishermen: the tanker of the enemy fleet lies out at sea, %1.</Original>
+            <English>Word from the fishermen: the tanker of the enemy fleet lies out at sea, %1.</English>
+            <German>Nachricht von den Fischern: Der Tanker der feindlichen Flotte liegt draußen auf See, %1.</German>
+        </Key>
+        <Key ID="STR_KPLIB_INFORMANT_DISTANCE">
+            <Original>Word from the fishermen: the tanker of the enemy fleet lies out at sea, %1, around %2 to %3 km away from the island.</Original>
+            <English>Word from the fishermen: the tanker of the enemy fleet lies out at sea, %1, around %2 to %3 km away from the island.</English>
+            <German>Nachricht von den Fischern: Der Tanker der feindlichen Flotte liegt draußen auf See, %1, ungefähr %2 bis %3 km von der Insel entfernt.</German>
+        </Key>
+        <Key ID="STR_KPLIB_INFORMANT_DAILY_POS">
+            <Original>Morning report: ships of the enemy fleet still afloat: %1. The tanker lies %2, around %3 to %4 km away from the island.</Original>
+            <English>Morning report: ships of the enemy fleet still afloat: %1. The tanker lies %2, around %3 to %4 km away from the island.</English>
+            <German>Morgenmeldung: Schiffe der feindlichen Flotte, die noch schwimmen: %1. Der Tanker liegt %2, ungefähr %3 bis %4 km von der Insel entfernt.</German>
+        </Key>
+        <Key ID="STR_KPLIB_INFORMANT_DAILY_MOVED">
+            <Original>Morning report: ships of the enemy fleet still afloat: %1. The tanker has moved, nobody knows yet where it is.</Original>
+            <English>Morning report: ships of the enemy fleet still afloat: %1. The tanker has moved, nobody knows yet where it is.</English>
+            <German>Morgenmeldung: Schiffe der feindlichen Flotte, die noch schwimmen: %1. Der Tanker hat seine Position gewechselt, noch weiß niemand, wo er ist.</German>
+        </Key>
+        <Key ID="STR_KPLIB_INFORMANT_DAILY_SUNK">
+            <Original>Morning report: ships of the enemy fleet still afloat: %1. Without their tanker they get no more supplies.</Original>
+            <English>Morning report: ships of the enemy fleet still afloat: %1. Without their tanker they get no more supplies.</English>
+            <German>Morgenmeldung: Schiffe der feindlichen Flotte, die noch schwimmen: %1. Ohne ihren Tanker bekommen sie keinen Nachschub mehr.</German>
+        </Key>
+        <Key ID="STR_KPLIB_INFORMANT_DIR0">
+            <Original>to the north</Original>
+            <English>to the north</English>
+            <German>im Norden</German>
+        </Key>
+        <Key ID="STR_KPLIB_INFORMANT_DIR1">
+            <Original>to the north east</Original>
+            <English>to the north east</English>
+            <German>im Nordosten</German>
+        </Key>
+        <Key ID="STR_KPLIB_INFORMANT_DIR2">
+            <Original>to the east</Original>
+            <English>to the east</English>
+            <German>im Osten</German>
+        </Key>
+        <Key ID="STR_KPLIB_INFORMANT_DIR3">
+            <Original>to the south east</Original>
+            <English>to the south east</English>
+            <German>im Südosten</German>
+        </Key>
+        <Key ID="STR_KPLIB_INFORMANT_DIR4">
+            <Original>to the south</Original>
+            <English>to the south</English>
+            <German>im Süden</German>
+        </Key>
+        <Key ID="STR_KPLIB_INFORMANT_DIR5">
+            <Original>to the south west</Original>
+            <English>to the south west</English>
+            <German>im Südwesten</German>
+        </Key>
+        <Key ID="STR_KPLIB_INFORMANT_DIR6">
+            <Original>to the west</Original>
+            <English>to the west</English>
+            <German>im Westen</German>
+        </Key>
+        <Key ID="STR_KPLIB_INFORMANT_DIR7">
+            <Original>to the north west</Original>
+            <English>to the north west</English>
+            <German>im Nordwesten</German>
+        </Key>
+        <Key ID="STR_KPLIB_RADAR_DRONE">
+            <Original>Drone</Original>
+            <English>Drone</English>
+            <German>Drohne</German>
+        </Key>
+        <Key ID="STR_KPLIB_RADAR_CRUISE">
+            <Original>Cruise missile</Original>
+            <English>Cruise missile</English>
+            <German>Marschflugkörper</German>
+        </Key>
+        <Key ID="STR_PARAMS_LASTSTAND">
+            <Original>Last stand: the campaign can be lost</Original>
+            <English>Last stand: the campaign can be lost</English>
+            <German>Letztes Gefecht: Die Kampagne kann verloren werden</German>
+        </Key>
+        <Key ID="STR_PARAMINFO_LASTSTAND">
+            <Original>      - Carrier gone, no FOB left, all players dead: campaign lost, save deleted. No: free FOB container.</Original>
+            <English>      - Carrier gone, no FOB left, all players dead: campaign lost, save deleted. No: free FOB container.</English>
+            <German>      - Träger weg, keine FOB, alle tot: Kampagne verloren, Spielstand gelöscht. Nein: neuer FOB-Container.</German>
+        </Key>
+        <Key ID="STR_KPLIB_LS_BEGIN">
+            <Original>Our last FOB is gone. There are no reinforcements any more! If you are still alive, stay alive and find a way to build a new FOB.</Original>
+            <English>Our last FOB is gone. There are no reinforcements any more! If you are still alive, stay alive and find a way to build a new FOB.</English>
+            <German>Unsere letzte FOB ist verloren. Es gibt keine Verstärkung mehr! Wer noch lebt: Bleibt am Leben und findet einen Weg, eine neue FOB zu bauen.</German>
+        </Key>
+        <Key ID="STR_KPLIB_LS_LASTFOB">
+            <Original>Our last FOB is under attack. Hold it at any cost! If it falls, nobody can come back.</Original>
+            <English>Our last FOB is under attack. Hold it at any cost! If it falls, nobody can come back.</English>
+            <German>Unsere letzte FOB wird angegriffen. Haltet sie um jeden Preis! Fällt sie, kann niemand mehr zurückkommen.</German>
+        </Key>
+        <Key ID="STR_KPLIB_LS_RUMOUR">
+            <Original>People say that a FOB container has been seen around %1. The area is marked on your map.</Original>
+            <English>People say that a FOB container has been seen around %1. The area is marked on your map.</English>
+            <German>Die Leute sagen, dass bei %1 ein FOB-Container gesehen wurde. Das Gebiet ist auf eurer Karte markiert.</German>
+        </Key>
+        <Key ID="STR_KPLIB_LS_FOUND">
+            <Original>You have found the FOB container! Bring it to a safe place and build a new FOB.</Original>
+            <English>You have found the FOB container! Bring it to a safe place and build a new FOB.</English>
+            <German>Ihr habt den FOB-Container gefunden! Bringt ihn an einen sicheren Ort und baut eine neue FOB.</German>
+        </Key>
+        <Key ID="STR_KPLIB_LS_CHANCE">
+            <Original>One last chance: a FOB container has been airdropped at grid %1. There will not be another one.</Original>
+            <English>One last chance: a FOB container has been airdropped at grid %1. There will not be another one.</English>
+            <German>Eine letzte Chance: Bei Planquadrat %1 wurde ein FOB-Container abgeworfen. Einen weiteren wird es nicht geben.</German>
+        </Key>
+        <Key ID="STR_KPLIB_LS_LEAVE_TITLE">
+            <Original>Warning! No FOB present</Original>
+            <English>Warning! No FOB present</English>
+            <German>Warnung! Keine FOB vorhanden</German>
+        </Key>
+        <Key ID="STR_KPLIB_LS_LEAVE_TEXT">
+            <Original>Respawning is no longer possible. You will not be able to come back. If you are the last one, or the host, the campaign is lost and the save is deleted. Really leave the mission?</Original>
+            <English>Respawning is no longer possible. You will not be able to come back. If you are the last one, or the host, the campaign is lost and the save is deleted. Really leave the mission?</English>
+            <German>Ein Respawn ist nicht mehr möglich. Du kannst nicht zurückkommen. Bist du der Letzte oder der Host, ist die Kampagne verloren und der Spielstand wird gelöscht. Mission wirklich verlassen?</German>
+        </Key>
+        <Key ID="STR_KPLIB_LS_LEAVE_YES">
+            <Original>Leave</Original>
+            <English>Leave</English>
+            <German>Verlassen</German>
+        </Key>
+        <Key ID="STR_KPLIB_LS_LEAVE_NO">
+            <Original>Stay</Original>
+            <English>Stay</English>
+            <German>Bleiben</German>
+        </Key>
+        <Key ID="STR_KPLIB_FLEET_FOBREPORT">
+            <Original>The enemy fleet has found FOB %1 and calls for an attack. Enemy ground forces are on their way!</Original>
+            <English>The enemy fleet has found FOB %1 and calls for an attack. Enemy ground forces are on their way!</English>
+            <German>Die feindliche Flotte hat die FOB %1 entdeckt und einen Angriff angefordert. Feindliche Bodentruppen sind unterwegs!</German>
+        </Key>
+        <Key ID="STR_DEFEAT_TITLE">
+            <Original>THE ISLAND IS LOST</Original>
+            <English>THE ISLAND IS LOST</English>
+            <German>DIE INSEL IST VERLOREN</German>
+        </Key>
+        <Key ID="STR_DEFEAT_TEXT">
+            <Original>No FOB, no survivors. The enemy has won.</Original>
+            <English>No FOB, no survivors. The enemy has won.</English>
+            <German>Keine FOB, keine Überlebenden. Der Feind hat gesiegt.</German>
+        </Key>
+        <Key ID="STR_DEFEAT_END1">
+            <Original>You fought to the last man. The enemy will tell stories about you.</Original>
+            <English>You fought to the last man. The enemy will tell stories about you.</English>
+            <German>Ihr habt bis zum letzten Mann gekämpft. Der Feind wird sich Geschichten über euch erzählen.</German>
+        </Key>
+        <Key ID="STR_DEFEAT_END2">
+            <Original>The island is waiting. Next time you know what is coming.</Original>
+            <English>The island is waiting. Next time you know what is coming.</English>
+            <German>Die Insel wartet. Beim nächsten Mal wisst ihr, was kommt.</German>
+        </Key>
+        <Key ID="STR_STATS_FLEET_WON">
+            <Original>The enemy fleet: rules the sea</Original>
+            <English>The enemy fleet: rules the sea</English>
+            <German>Die feindliche Flotte: beherrscht das Meer</German>
+        </Key>
         <Key ID="STR_STATS_FLEET_DESTROYED">
             <Original>The enemy fleet: completely destroyed</Original>
             <English>The enemy fleet: completely destroyed</English>

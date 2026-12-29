@@ -39,7 +39,8 @@ params [
     "_stats_supplies_spent",
     "_stats_vehicles_recycled",
     "_stats_rabbits_killed",
-    ["_fleet", [0, [0, 0, 0, 0, 0]]]
+    ["_fleet", [0, [0, 0, 0, 0, 0]]],
+    ["_defeat", false]
 ];
 
 // Some preparations
@@ -80,6 +81,11 @@ private _playtime_seconds = _stats_playtime % 60;
 
 private _dialog = createDialog "liberation_endscreen";
 waitUntil {dialog};
+if (_defeat) then {
+    ctrlSetText [688, localize "STR_DEFEAT_TITLE"];
+    ctrlSetText [689, localize "STR_DEFEAT_TEXT"];
+    ((findDisplay 5651) displayCtrl 688) ctrlSetTextColor [0.75, 0, 0, 1];
+};
 if (dialog) then {sleep 3};
 
 // Playtime line
@@ -150,7 +156,7 @@ if (dialog) then {sleep 3};
 _fleet params ["_fleet_state", "_fleet_stats"];
 _fleet_stats params ["_fleet_shells", "_fleet_missiles", "_fleet_drones", "_fleet_sunk", "_fleet_total"];
 if (_fleet_total > 0) then {
-    [691, localize (["STR_STATS_FLEET_SURVIVED", "STR_STATS_FLEET_DESTROYED"] select (_fleet_state isEqualTo 2))] call _addReportLine;
+    [691, localize ([["STR_STATS_FLEET_SURVIVED", "STR_STATS_FLEET_WON"] select _defeat, "STR_STATS_FLEET_DESTROYED"] select (_fleet_state isEqualTo 2))] call _addReportLine;
     [692, format [localize "STR_STATS_FLEET_SUNK", _fleet_sunk, _fleet_total]] call _addReportLine;
     [693, format [localize "STR_STATS_FLEET_DRONES", _fleet_drones]] call _addReportLine;
     [694, format [localize "STR_STATS_FLEET_SHELLS", _fleet_shells]] call _addReportLine;
@@ -160,8 +166,8 @@ if (_fleet_total > 0) then {
 };
 
 // Last page
-[693, localize "STR_STATS_END1"] call _addReportLine;
-[694, localize "STR_STATS_END2"] call _addReportLine;
+[693, localize (["STR_STATS_END1", "STR_DEFEAT_END1"] select _defeat)] call _addReportLine;
+[694, localize (["STR_STATS_END2", "STR_DEFEAT_END2"] select _defeat)] call _addReportLine;
 [696, localize "STR_STATS_END3"] call _addReportLine;
 
 waitUntil {!dialog};

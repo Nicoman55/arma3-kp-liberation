@@ -1,7 +1,9 @@
-sleep 5;
+// [true] spawn check_victory_conditions = the campaign is lost (last_stand_manager.sqf)
+params [["_defeat", false, [false]]];
+if (!_defeat) then {sleep 5};
 
 // The sectors are done, only the enemy fleet is still there (param VictoryFleet)
-if (GRLIB_endgame != 1 && {[] call KPLIB_victorySectors} && {!([] call KPLIB_victoryFleetDone)}) then {
+if (!_defeat && {GRLIB_endgame != 1} && {[] call KPLIB_victorySectors} && {!([] call KPLIB_victoryFleetDone)}) then {
     if ((KPLIB_fleet select 0) isEqualTo 1) then {
         ["STR_KPLIB_FLEET_REMAINS", [], false, "HQ"] remoteExec ["KPLIB_fnc_carrierRadio", 0];
     } else {
@@ -21,7 +23,7 @@ if (GRLIB_endgame != 1 && {[] call KPLIB_victorySectors} && {!([] call KPLIB_vic
     };
 };
 
-if ([] call KP_liberation_victoryCheck && GRLIB_endgame != 1) then {
+if ((_defeat || {[] call KP_liberation_victoryCheck}) && {GRLIB_endgame != 1}) then {
     GRLIB_endgame = 1;
     publicVariable "GRLIB_endgame";
     {_x allowDamage false; (vehicle _x) allowDamage false;} forEach allPlayers;
@@ -71,6 +73,7 @@ if ([] call KP_liberation_victoryCheck && GRLIB_endgame != 1) then {
     publicstats pushback _rabbits;
     private _fleet = [(missionNamespace getVariable ["KPLIB_fleet", [0]]) select 0, missionNamespace getVariable ["NIC_FLEET_stats", [0, 0, 0, 0, 0]]];
     publicstats pushback _fleet;
+    publicstats pushback _defeat;
 
     publicstats remoteExec ["remote_call_endgame"];
 
@@ -80,6 +83,7 @@ if ([] call KP_liberation_victoryCheck && GRLIB_endgame != 1) then {
     private _playtime_seconds = stats_playtime % 60;
 
     ["------------------------------------", "MISSION END"] call KPLIB_fnc_log;
+    [["Victory", "Defeat"] select _defeat, "MISSION END"] call KPLIB_fnc_log;
     [format ["Playtime: %1 days, %2 hours, %3 minutes, %4 seconds", _playtime_days, _playtime_hours, _playtime_minutes, _playtime_seconds], "MISSION END"] call KPLIB_fnc_log;
     [format ["OPFOR infantry killed: %1", stats_opfor_soldiers_killed], "MISSION END"] call KPLIB_fnc_log;
     [format ["OPFOR infantry killed by players: %1", stats_opfor_killed_by_players], "MISSION END"] call KPLIB_fnc_log;

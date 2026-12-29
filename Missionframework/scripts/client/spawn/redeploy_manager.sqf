@@ -32,7 +32,7 @@ KP_liberation_respawn_mobile_done = false;
 while {true} do {
     waitUntil {
         sleep 0.2;
-        (GRLIB_force_redeploy || (player distance (markerPos GRLIB_respawn_marker) < 50)) && vehicle player == player && alive player && !dialog && howtoplay == 0
+        GRLIB_endgame == 0 && (GRLIB_force_redeploy || (player distance (markerPos GRLIB_respawn_marker) < 50)) && vehicle player == player && alive player && !dialog && howtoplay == 0
     };
 
     private _backpack = backpack player;
@@ -89,7 +89,7 @@ while {true} do {
     {lbAdd [203, _x param [0]]} forEach _loadouts_data;
     lbSetCurSel [203, 0];
 
-    while {dialog && alive player && deploy == 0} do {
+    while {dialog && alive player && deploy == 0 && GRLIB_endgame == 0} do {
         // ARRAY - [[NAME, POSITION(, OBJECT)], ...]
         KPLIB_respawnPositionsList = [];
         if !(missionNamespace getVariable ["KPLIB_carrierDeparted", false]) then {
@@ -124,7 +124,7 @@ while {true} do {
                     format ["%1 - %2", localize "STR_KPLIB_CARRIER_LZ", mapGridPosition _x],
                     getPosATL _x
                 ];
-            } forEach (((entities FOB_box_typename) + (entities FOB_truck_typename)) select {alive _x});
+            } forEach (((entities FOB_box_typename) + (entities FOB_truck_typename)) select {alive _x && {!(_x getVariable ["KPLIB_rumour", false])}});
         };
         if (KPLIB_respawnPositionsList isEqualTo []) then {
             KPLIB_respawnPositionsList pushBack [localize "STR_KPLIB_CARRIER_NODEPLOY", getPosATL player];
@@ -177,7 +177,9 @@ while {true} do {
         if (dialog) then {
             private _entry = KPLIB_respawnPositionsList select (((lbCurSel DEPLOY_LIST_IDC) max 0) min ((count KPLIB_respawnPositionsList) - 1));
             // FOB under attack
-            private _attacked = !KPLIB_respawnOnAttackedSectors && {(_entry select 1) in KPLIB_sectorsUnderAttack};
+            // allowed anyway if there is no other place (Chris, 29.12.2026)
+            private _attacked = !KPLIB_respawnOnAttackedSectors && {(_entry select 1) in KPLIB_sectorsUnderAttack}
+                && {(KPLIB_respawnPositionsList findIf {!((_x select 1) in KPLIB_sectorsUnderAttack)}) >= 0};
             // Nothing to deploy to yet (carrier gone, waiting for a landing zone)
             private _nothing = (_entry select 0) == localize "STR_KPLIB_CARRIER_NODEPLOY";
             if !([_attacked, _nothing] isEqualTo _oldButton) then {

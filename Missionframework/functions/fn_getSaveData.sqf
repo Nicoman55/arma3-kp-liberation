@@ -57,6 +57,17 @@ private ["_fobPos", "_fobObjects", "_fobMines"];
     ]});
 } forEach GRLIB_all_fobs;
 
+// Parameter "LastStand": FOB boxes, FOB trucks and respawn trucks are a way back into the game, so they are saved wherever they are parked
+if (KPLIB_lastStand isEqualTo 1 && {!(GRLIB_all_fobs isEqualTo []) || {missionNamespace getVariable ["KPLIB_carrierDeparted", false]}}) then {
+    {
+        _allObjects pushBackUnique _x;
+    } forEach (((entities FOB_box_typename) + (entities FOB_truck_typename) + (entities Respawn_truck_typename)) select {
+        alive _x && {speed _x < 5} && {isNull attachedTo _x} && {((getPos _x) select 2) < 10}
+        && {!(_x getVariable ["KP_liberation_edenObject", false])} && {!(_x getVariable ["KP_liberation_preplaced", false])}
+        && {(missionNamespace getVariable ["KPLIB_carrierDeparted", false]) || {_x distance2D startbase > 300}}
+    });
+};
+
 // Save all fetched objects
 private ["_savedPos", "_savedVecDir", "_savedVecUp", "_class", "_crew", "_cargo"];
 {
@@ -244,6 +255,11 @@ if (_fleetShips isEqualTo [] && {!isNil "NIC_FLEET_fnc_saveFleet"} && {!isNil "N
         (missionNamespace getVariable ["KPLIB_fleet", [0]]) select 0,
         missionNamespace getVariable ["NIC_FLEET_stats", [0, 0, 0, 0, 0]],
         missionNamespace getVariable ["KPLIB_fleetArrival", -1],
-        _fleetShips
+        _fleetShips,
+        missionNamespace getVariable ["KPLIB_informant", (missionNamespace getVariable ["KPLIB_fleetSaved", []]) param [4, []]]
+    ],
+    [
+        missionNamespace getVariable ["KPLIB_lsState", (missionNamespace getVariable ["KPLIB_lastStandSaved", []]) param [0, []]],
+        missionNamespace getVariable ["KPLIB_fobReported", []]
     ]
 ] // return

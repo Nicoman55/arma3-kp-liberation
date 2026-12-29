@@ -79,6 +79,7 @@ resources_intel =							0;									// Global Intel resource
 save_is_loaded =							false;								// State if the save is fully loaded
 KPLIB_AA_used_positions =					[];									// Sector positions already occupied by an AA turrets
 KPLIB_carrier =							[];									// Carrier departure [state, startDate, day, departHour]
+KPLIB_lastStandSaved = [];								// [state of the last stand, FOBs reported by the fleet]
 KPLIB_fleetSaved = [];									// Enemy fleet [state, stats], see fleet_manager.sqf
 
 // Add all buildings for saving and kill manager ignore
@@ -180,6 +181,7 @@ if (!isNil "_saveData") then {
     KPLIB_carrier								= _saveData param [25, []];
     KPLIB_svcSuspended							= _saveData param [26, false];
     KPLIB_fleetSaved							= _saveData param [27, []];
+    KPLIB_lastStandSaved						= _saveData param [28, []];
 	
 	
 	

@@ -70,6 +70,7 @@ if(isServer) then {
     GET_PARAM_BOOL(KP_liberation_playermenu, "PlayerMenu", 1);
 	GET_PARAM(KP_liberation_victoryCondition, "VictoryCondition", 4);
 	GET_PARAM(KPLIB_victoryFleet, "VictoryFleet", 0);
+	GET_PARAM(KPLIB_lastStand, "LastStand", 0);
 
     // Deactivate BI Revive when ACE Medical is running
     if (isClass (configfile >> "CfgPatches" >> "ace_medical")) then {
@@ -367,6 +368,10 @@ if (!isDedicated && hasInterface) then {
 
     _param = localize "STR_PARAMS_VICTORYFLEET";
     _value = [localize "STR_PARAMS_NO", localize "STR_PARAMS_YES"] select (KPLIB_victoryFleet isEqualTo 1);
+    _text = _text + format ["<font color='#ff8000'>%1</font><br />%2<br /><br />", _param, _value];
+
+    _param = localize "STR_PARAMS_LASTSTAND";
+    _value = [localize "STR_PARAMS_NO", localize "STR_PARAMS_YES"] select (KPLIB_lastStand isEqualTo 1);
     _text = _text + format ["<font color='#ff8000'>%1</font><br />%2<br /><br />", _param, _value];
 
     _param = localize "STR_A3_ReviveMode";

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.97.0 - Update 2026-12-29, Nicoman fork, Altis
+Needs NIC HAFM Fleet 0.20 and NIC HAFM Fleet Patch v0.59 for the parts about the enemy fleet. Saves of 0.96.7a and 0.97.0 still load.
+
+**New**
+* Added: Informants tell about the enemy fleet, depending on the civil reputation: its drones, direction and distance of the tanker, a daily report.
+* Added: The radar building of a FOB shows enemy drones, cruise missiles and artillery shells within 16 km on the map of all players, shells with point of impact and countdown. Drones and cruise missiles go to the data link too.
+* Added: If the assault on a sector takes too long, the ships send drones to search the area. Time and kind of sector by difficulty.
+* Added: A FOB which is watched by a drone of the fleet is attacked by ground forces, from difficulty 3 on.
+* Added: Parameter "Last stand" (default No). Once the carrier has left, the campaign can be lost: no FOB, FOB box, FOB truck or respawn truck left and the last player dead. Own outro, the save is deleted. FOB boxes, FOB trucks and respawn trucks are saved wherever they are parked.
+
+**Changed**
+* Tweaked: Respawn on an attacked FOB is always possible if there is no other place to respawn.
+
+**Fixed**
+* Fixed: After the end of a campaign the deleted save was written again when the last player left the server.
+* Fixed: Script errors of the sector monitor when all sectors were captured and the campaign went on.
+* Fixed: The closing credits also ran on the dedicated server and on headless clients.
+
 ## 0.97.0 - Nicoman fork, Altis (2026-12-28)
 Based on branch `v96.7a.1`. Built and tested with Arma 3 2.22, CBA 3.20 and ACE 3.21. Saves of 0.96.7a still load. The full log with file names is in [CHANGES_NIC.md](CHANGES_NIC.md).
 
